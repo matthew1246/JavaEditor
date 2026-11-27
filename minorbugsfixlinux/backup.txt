@@ -61,7 +61,7 @@
       "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\okio-1.6.0.jar"
     ],
     "fileNames": [],
-    "caretposition": 268217
+    "caretposition": 218156
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\NoFileOpen.java": {
     "isLocked": true,
@@ -1830,9 +1830,9 @@
     "isLocked": true,
     "lockedStartupClass": "Main",
     "startupcombobox": [
+      "Main",
       "GuaranteedLayout",
       "MatthewLayout",
-      "Main",
       "MainDotJars"
     ],
     "starterclass": "",
@@ -1941,9 +1941,9 @@
     "isLocked": true,
     "lockedStartupClass": "Main",
     "startupcombobox": [
+      "Main",
       "XYWidthHeight",
       "GuaranteedLayout",
-      "Main",
       "MainDotJars"
     ],
     "starterclass": "",
