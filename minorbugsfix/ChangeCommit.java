@@ -2,6 +2,7 @@ import javax.swing.JButton;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import java.awt.BorderLayout;
+import java.awt.FlowLayout;
 import javax.swing.JPanel;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -10,6 +11,7 @@ public class ChangeCommit {
 	protected String root_directory;
 	public JComboBox<String> commits;
 	public JButton changeToSelectedCommit;
+	public JButton gitSwitchDash;
 	public JTextArea output;
 	public ChangeCommit(Main main,String root_directory) {
 		this.main=main;
@@ -51,7 +53,11 @@ public class ChangeCommit {
 		row.setBorder(new javax.swing.border.EmptyBorder(10,0,0,0));
 		row.add(commits,BorderLayout.CENTER);
 		changeToSelectedCommit = new JButton("Change to Selected Commit");
-		row.add(changeToSelectedCommit,BorderLayout.EAST);
+		gitSwitchDash = new JButton("git switch -");
+		JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 0));
+		buttons.add(changeToSelectedCommit);
+		buttons.add(gitSwitchDash);
+		row.add(buttons,BorderLayout.EAST);
 		panel.add(row,BorderLayout.CENTER);
 		
 		changecommit.add(panel,BorderLayout.NORTH);
@@ -75,6 +81,11 @@ public class ChangeCommit {
 			DisplayOutput displayoutput = new DisplayOutput();
 			output.setText(displayoutput.Multiline(process));
 			output.setCaretPosition(0);
+			if(main != null)
+				main.updateAllTabs();
+		});
+		gitSwitchDash.addActionListener((ev) -> {
+			gitswitchdash();
 			if(main != null)
 				main.updateAllTabs();
 		});
