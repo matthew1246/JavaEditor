@@ -1,2 +1,5 @@
 *.* linguist-language=Java
+*.exe -filter -diff -merge -text
 *.jar -filter -diff -merge -text
+opencode -filter -diff -merge -text
+opencode.exe -filter -diff -merge -text
