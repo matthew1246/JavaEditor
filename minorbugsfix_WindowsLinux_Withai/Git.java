@@ -153,6 +153,7 @@ public boolean isGitInstalled() {
       		root_directory = displayoutput.OneLine(process);
       	}
       	
+      	public JButton change_commit;
       	public JButton seeallchanges;
 	public JButton everythingbutthekitchensink;
       	public JButton addtoall;
@@ -173,18 +174,21 @@ public void setLayout() {
 		switch2_branch = new JButton("switch branch");
 		panel.add(switch2_branch,new XYWidthHeight(1,0,4,1));
 		reset = new JButton("reset");
-		panel.add(reset,new XYWidthHeight(2,0,1,1));
+		panel.add(reset,new XYWidthHeight(2,0,2,1));
 		upload = new JButton("upload");
 		panel.add(upload,new XYWidthHeight(3,0,2,1));
 		addtoall = new JButton("add to all");
-		panel.add(addtoall,new XYWidthHeight(4,0,4,1));
+		panel.add(addtoall,new XYWidthHeight(4,0,3,1));
 		everythingbutthekitchensink = new JButton("*");
 		panel.add(everythingbutthekitchensink,new XYWidthHeight(5,0,1,1));
 		seeallchanges=new JButton("\u2315");
 		panel.add(seeallchanges,new XYWidthHeight(6,0,1,1));
 		
+		change_commit=new JButton("Change Commit");
+		panel.add(change_commit,new XYWidthHeight(7,0,4,1));
+		
 		run = new JButton("run");
-		panel.add(run,new XYWidthHeight(0,1,15,1));
+		panel.add(run,new XYWidthHeight(0,1,19,1));
 		
 		/*
 		** The panel is put inside a holder instead of being added straight to
