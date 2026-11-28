@@ -12,15 +12,15 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [],
-    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\Main.java",
+    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\Git.java",
     "jars": [],
     "fileNames": [
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Git.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\Git.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\ChangeCommit.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\ChangeCommit.java",
       "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\Main.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Main.java"
+      "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\Main.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Git.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\Git.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\ChangeCommit.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\ChangeCommit.java"
     ],
     "caretposition": 0
   },
@@ -45,7 +45,7 @@
     "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Git.java",
     "jars": [],
     "fileNames": [],
-    "caretposition": 5846
+    "caretposition": 5196
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Main.java": {
     "isLocked": true,
@@ -87,7 +87,8 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
-      "Main"
+      "Main",
+      "Git"
     ],
     "starterclass": "Main",
     "jars": [
@@ -97,7 +98,7 @@
       "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\okio-1.6.0.jar"
     ],
     "fileNames": [],
-    "caretposition": 294369
+    "caretposition": 14958
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\FileListModifier.java": {
     "isLocked": true,
@@ -120,6 +121,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "Control_F"
     ],
     "starterclass": "",
@@ -227,6 +229,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "StoreSelectedFile"
     ],
     "starterclass": "",
@@ -288,6 +291,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "CommandLine"
     ],
     "starterclass": "",
@@ -299,11 +303,11 @@
     "caretposition": 6384
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\Git.java": {
-    "isLocked": false,
-    "lockedStartupClass": "",
+    "isLocked": true,
+    "lockedStartupClass": "Main",
     "startupcombobox": [
-      "Main",
-      "Git"
+      "Git",
+      "Main"
     ],
     "starterclass": "",
     "jars": [
@@ -311,7 +315,7 @@
       "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\MuckFX.jar"
     ],
     "fileNames": [],
-    "caretposition": 13366
+    "caretposition": 5911
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Compile.java": {
     "isLocked": true,
@@ -380,6 +384,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "ExtractJavaFXJars"
     ],
     "starterclass": "",
@@ -577,7 +582,8 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
-      "Main"
+      "Main",
+      "Git"
     ],
     "starterclass": "",
     "jars": [
@@ -688,6 +694,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "GetClassMethods"
     ],
     "starterclass": "",
@@ -871,6 +878,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "ThreeComboboxes"
     ],
     "starterclass": "",
@@ -886,6 +894,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "LiveIterator"
     ],
     "starterclass": "",
@@ -1078,6 +1087,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "CompileErrors"
     ],
     "starterclass": "",
@@ -1483,6 +1493,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "Maven"
     ],
     "starterclass": "",
@@ -1718,6 +1729,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "Compile"
     ],
     "starterclass": "",
@@ -1851,6 +1863,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "MatthewLayout"
     ],
     "starterclass": "",
@@ -1861,7 +1874,7 @@
       "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\okio-1.6.0.jar"
     ],
     "fileNames": [],
-    "caretposition": 15644
+    "caretposition": 19130
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\MatthewLayout.java": {
     "isLocked": false,
@@ -2015,6 +2028,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "StarterJComboBox"
     ],
     "starterclass": "",
@@ -2032,6 +2046,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "SeeAllGitChanges"
     ],
     "starterclass": "",
@@ -2199,6 +2214,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "Powershell"
     ],
     "starterclass": "",
@@ -2331,6 +2347,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "AllVersionsJar"
     ],
     "starterclass": "",
@@ -2343,6 +2360,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "MinorCompile"
     ],
     "starterclass": "",
@@ -2369,6 +2387,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "NoFileOpen"
     ],
     "starterclass": "",
@@ -2702,6 +2721,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "AllVersionsJarOnePackage"
     ],
     "starterclass": "",
@@ -2719,6 +2739,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "PowershellOnePackage"
     ],
     "starterclass": "",
@@ -2735,8 +2756,9 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
-      "AllVersionsJarNoPackage",
-      "Main"
+      "Main",
+      "Git",
+      "AllVersionsJarNoPackage"
     ],
     "starterclass": "",
     "jars": [
@@ -2752,8 +2774,9 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
-      "AllVersionsJarMoreThanOnePackage",
-      "Main"
+      "Main",
+      "Git",
+      "AllVersionsJarMoreThanOnePackage"
     ],
     "starterclass": "",
     "jars": [
@@ -2770,6 +2793,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "IsMoreThanOneJar"
     ],
     "starterclass": "",
@@ -2803,8 +2827,9 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
-      "PowershellMoreThanOnePackage",
-      "Main"
+      "Main",
+      "Git",
+      "PowershellMoreThanOnePackage"
     ],
     "starterclass": "",
     "jars": [
@@ -2821,6 +2846,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "PowershellNoPackage"
     ],
     "starterclass": "",
@@ -3092,6 +3118,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "Maven",
       "MinorCompile",
       "PowershellMoreThanOnePackage",
@@ -3115,7 +3142,6 @@
       "CompileErrors",
       "AllVersionsJar",
       "CommandLine",
-      "Git",
       "MatthewLayout",
       "ExtractJavaFXJars"
     ],
@@ -3133,7 +3159,8 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
-      "Main"
+      "Main",
+      "Git"
     ],
     "starterclass": "",
     "jars": [],
@@ -3145,10 +3172,10 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "Control_F",
       "StoreSelectedFile",
       "CommandLine",
-      "Git",
       "ExtractJavaFXJars",
       "GetClassMethods",
       "ThreeComboboxes",
@@ -3687,6 +3714,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "Maven",
       "MinorCompile",
       "PowershellMoreThanOnePackage",
@@ -3711,7 +3739,6 @@
       "CompileErrors",
       "AllVersionsJar",
       "CommandLine",
-      "Git",
       "filename",
       "MatthewLayout",
       "ExtractJavaFXJars"
@@ -4054,10 +4081,10 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "Git",
       "Control_F",
       "StoreSelectedFile",
       "CommandLine",
-      "Git",
       "ExtractJavaFXJars",
       "GetClassMethods",
       "ThreeComboboxes",
@@ -4252,7 +4279,10 @@
   "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\": {
     "isLocked": false,
     "lockedStartupClass": "",
-    "startupcombobox": [],
+    "startupcombobox": [
+      "Main",
+      "Git"
+    ],
     "starterclass": "",
     "jars": [],
     "fileNames": [],
@@ -4348,8 +4378,8 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
-      "Main",
-      "Git"
+      "Git",
+      "Main"
     ],
     "starterclass": "",
     "jars": [],
@@ -4428,9 +4458,9 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
-      "Main",
       "Git",
-      "ChangeCommit"
+      "ChangeCommit",
+      "Main"
     ],
     "starterclass": "Main",
     "jars": [
@@ -4441,5 +4471,51 @@
     ],
     "fileNames": [],
     "caretposition": 15794
+  },
+  "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\ChangeCommit.java": {
+    "isLocked": true,
+    "lockedStartupClass": "Main",
+    "startupcombobox": [
+      "Main",
+      "Maven",
+      "MinorCompile",
+      "PowershellMoreThanOnePackage",
+      "IsMoreThanOneJar",
+      "Powershell",
+      "PowershellOnePackage",
+      "FileName",
+      "Compile",
+      "MainDotJars",
+      "StarterJComboBox",
+      "AllVersionsJarNoPackage",
+      "AllVersionsJarMoreThanOnePackage",
+      "ChangeCommit",
+      "SeeAllGitChanges",
+      "AllVersionsJarOnePackage",
+      "LiveIterator",
+      "Control_F",
+      "PowershellNoPackage",
+      "ThreeComboboxes",
+      "GetClassMethods",
+      "NoFileOpen",
+      "StoreSelectedFile",
+      "CompileErrors",
+      "AllVersionsJar",
+      "CommandLine",
+      "Git",
+      "filename",
+      "AllVersionsJarMoreThanOnePackageExcludePackages",
+      "MatthewLayout",
+      "ExtractJavaFXJars"
+    ],
+    "starterclass": "",
+    "jars": [
+      "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\gson-2.10.1.jar",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\MuckFX.jar",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\okhttp-3.0.0-RC1.jar",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\okio-1.6.0.jar"
+    ],
+    "fileNames": [],
+    "caretposition": 2619
   }
 }
