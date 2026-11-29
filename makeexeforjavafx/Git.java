@@ -5,6 +5,16 @@ import java.awt.BorderLayout;
 import java.awt.event.*;
 import java.util.regex.*;
 public class Git {
+	public Main main;
+	public void setMain(Main main) {
+		this.main=main;
+	}
+	public Main getMain() {
+		return main;
+	}
+	public boolean isMainSet() {
+		return main != null;
+	}
 	public String root_directory;
 	public String directory;
 	public JFrame frame;
@@ -180,6 +190,7 @@ public class Git {
 			root_directory = displayoutput.OneLine(process);
 		}
       	}
+      	public JButton change_commit;
       	public JButton seeallchanges;
 	public JButton everythingbutthekitchensink;
       	public JButton addtoall;
@@ -195,30 +206,43 @@ public class Git {
 		frame.setSize(550,100);
  		// previously 500,100
 		frame.setLocation(980,0);
-		input.setText("git status");
-		frame.getContentPane().add(input,BorderLayout.CENTER);
-		run = new JButton("run");
-		frame.getContentPane().add(run,BorderLayout.SOUTH);
 		
-		JPanel east = new JPanel();
+		JPanel panel=new JPanel();
+		panel.setLayout(new MatthewLayout());
+		frame.getContentPane().add(panel);
+		input.setText("git status");
+		panel.add(input,new XYWidthHeight(0,0,2,1));
 		
 		switch2_branch = new JButton("switch branch");
-		east.add(switch2_branch);
+		panel.add(switch2_branch,new XYWidthHeight(1,0,4,1));
 		reset = new JButton("reset");
-		east.add(reset);
+		panel.add(reset,new XYWidthHeight(2,0,2,1));
 		upload = new JButton("upload");
-		east.add(upload);
+		panel.add(upload,new XYWidthHeight(3,0,2,1));
 		addtoall = new JButton("add to all");
-		east.add(addtoall);
+		panel.add(addtoall,new XYWidthHeight(4,0,3,1));
 		everythingbutthekitchensink = new JButton("*");
-		east.add(everythingbutthekitchensink);
-		seeallchanges=new JButton("\uD83D\uDD0D");
-		east.add(seeallchanges);
-		frame.getContentPane().add(east,BorderLayout.EAST);
+		panel.add(everythingbutthekitchensink,new XYWidthHeight(5,0,1,1));
+		seeallchanges=new JButton("\u2315");
+		panel.add(seeallchanges,new XYWidthHeight(6,0,1,1));
+		
+		change_commit=new JButton("Change Commit");
+		panel.add(change_commit,new XYWidthHeight(7,0,4,1));
+		
+		run = new JButton("run");
+		panel.add(run,new XYWidthHeight(0,1,19,1));
 		
 		frame.setVisible(true);
 	}
 	public void setListeners() {
+		change_commit.addActionListener((ev) -> {
+			if(!isMainSet()) {
+				ChangeCommit changecommit=new ChangeCommit(root_directory);
+			}
+			else {
+				ChangeCommit changecommit=new ChangeCommit(getMain(),root_directory);
+			}
+		});
 		seeallchanges.addActionListener((ev) -> {
 			SeeAllGitChanges seeallgitchanges=new SeeAllGitChanges(root_directory);
 		});
