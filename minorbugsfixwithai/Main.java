@@ -105,6 +105,32 @@ import java.awt.event.KeyAdapter;
 import javax.swing.event.MenuEvent;
 import javax.swing.event.MenuListener;
 public class Main {
+	public void updateAllTabs() {
+		int count = Math.min(fileNames.size(),tabbedpane.getTabCount());
+		for(int i = 0; i < count; i++) {
+			String fileName = fileNames.get(i);
+			if(fileName == null || fileName.equals("")) {
+				continue;
+			}
+			Component component = tabbedpane.getComponentAt(i);
+			if(!(component instanceof JScrollPane)) {
+				continue;
+			}
+			JScrollPane jscrollpane5 = (JScrollPane)component;
+			JViewport viewport = jscrollpane5.getViewport();
+			if(viewport == null || !(viewport.getView() instanceof JTextArea)) {
+				continue;
+			}
+			JTextArea textarea = (JTextArea)viewport.getView();
+			try {
+				Path path = Paths.get(fileName);
+				String lines2 = Files.readString(path,StandardCharsets.UTF_8);
+				textarea.setText(lines2);
+			} catch (IOException ex) {
+				ex.printStackTrace();
+			}
+		}
+	}
 	/*
 	** Rebuilds the Recent Files menu from recents.txt.
 	** Called every time the menu is opened so files executed or jar files
@@ -375,6 +401,7 @@ public class Main {
 	*/
 	public Main(OpenDefaultContent odc) 
 	{
+		git.setMain(this);
 		msdos = new MSDOS(this);
 		fileName = odc.getFileName();
 		threecomboboxes = new ThreeComboboxes(this);
