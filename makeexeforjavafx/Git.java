@@ -130,7 +130,7 @@ public class Git {
 		      	frame.setTitle(whichBranchOpened());
 	      	}
       	}
-      	private boolean isGitInstalled;
+      	public boolean isGitInstalled;
       	public boolean isFileInsideGitRepository;
       	public boolean isGitBashDotExeFoundByBackgroundThread;
       	public String whichbranchopened="";
@@ -237,10 +237,10 @@ public class Git {
 	public void setListeners() {
 		change_commit.addActionListener((ev) -> {
 			if(!isMainSet()) {
-				ChangeCommit changecommit=new ChangeCommit(root_directory);
+				ChangeCommit changecommit=new ChangeCommit(root_directory,this);
 			}
 			else {
-				ChangeCommit changecommit=new ChangeCommit(getMain(),root_directory);
+				ChangeCommit changecommit=new ChangeCommit(getMain(),root_directory,this);
 			}
 		});
 		seeallchanges.addActionListener((ev) -> {
