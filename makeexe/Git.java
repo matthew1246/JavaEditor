@@ -130,7 +130,7 @@ public class Git {
 		      	frame.setTitle(whichBranchOpened());
 	      	}
       	}
-      	private boolean isGitInstalled;
+      	public boolean isGitInstalled;
       	public boolean isFileInsideGitRepository;
       	public boolean isGitBashDotExeFoundByBackgroundThread;
       	public String whichbranchopened="";
@@ -190,7 +190,6 @@ public class Git {
 			root_directory = displayoutput.OneLine(process);
 		}
       	}
-      	
       	public JButton change_commit;
       	public JButton seeallchanges;
 	public JButton everythingbutthekitchensink;
@@ -207,9 +206,11 @@ public class Git {
 		frame.setSize(550,100);
  		// previously 500,100
 		frame.setLocation(980,0);
-		input.setText("git status");
-		JPanel panel=new JPanel(new MatthewLayout());
+		
+		JPanel panel=new JPanel();
+		panel.setLayout(new MatthewLayout());
 		frame.getContentPane().add(panel);
+		input.setText("git status");
 		panel.add(input,new XYWidthHeight(0,0,2,1));
 		
 		switch2_branch = new JButton("switch branch");
@@ -224,6 +225,7 @@ public class Git {
 		panel.add(everythingbutthekitchensink,new XYWidthHeight(5,0,1,1));
 		seeallchanges=new JButton("\u2315");
 		panel.add(seeallchanges,new XYWidthHeight(6,0,1,1));
+		
 		change_commit=new JButton("Change Commit");
 		panel.add(change_commit,new XYWidthHeight(7,0,4,1));
 		
@@ -234,12 +236,11 @@ public class Git {
 	}
 	public void setListeners() {
 		change_commit.addActionListener((ev) -> {
-			
-if(!isMainSet()) {
-				ChangeCommit changecommit=new ChangeCommit(root_directory);
+			if(!isMainSet()) {
+				ChangeCommit changecommit=new ChangeCommit(root_directory,this);
 			}
 			else {
-				ChangeCommit changecommit=new ChangeCommit(getMain(),root_directory);
+				ChangeCommit changecommit=new ChangeCommit(getMain(),root_directory,this);
 			}
 		});
 		seeallchanges.addActionListener((ev) -> {
@@ -256,7 +257,7 @@ if(!isMainSet()) {
 			JOptionPane.showMessageDialog(null,command);
 			git(command);
 		});
-	addtoall.addActionListener( (ev) -> {
+		addtoall.addActionListener( (ev) -> {
 			String branch = frame.getTitle();
 			String command = "eval $(git for-each-ref --shell --format=\"git checkout %(refname:lstrip=3); git rebase "+branch+"; git push;\" refs/remotes); git checkout "+branch;
 			JOptionPane.showMessageDialog(null,command);
@@ -534,4 +535,4 @@ if(!isMainSet()) {
 		substring=substring.trim();
 		return substring;
 	}
-}
+}
