@@ -11,6 +11,7 @@ import java.net.URI;
 import java.util.jar.JarFile;
 import java.util.jar.JarEntry;
 public class ExtractLinksDotHTML {
+	public String filename;		
 	public boolean extracted() {
 		if(doesFileExist()) return true;
 		try {
@@ -20,7 +21,8 @@ public class ExtractLinksDotHTML {
 				jarPath=jarPath.substring(1,jarPath.length());
 			// jarPath=replaceSeperators(jarPath);
 			String dir=Main.getDirectory(jarPath);
-			Path outputpath=Paths.get(addSeperator(dir)+"links.html");
+			filename=addSeperator(dir)+"links.html";
+			Path outputpath=Paths.get(filename);
 			
 			boolean needsAdmin = isDriveRoot(dir) || !canWriteToDriveRoot(dir);
 			String resPath = ExtractLinksDotHTML.class.getPackage().getName().replace('.','/') + "/links.html";

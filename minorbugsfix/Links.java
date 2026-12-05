@@ -23,7 +23,7 @@ public class Links {
 		try {
 			ExtractLinksDotHTML extractlinksdothtml=new ExtractLinksDotHTML();
 			if(extractlinksdothtml.extracted()) {
-					BufferedReader input = new BufferedReader(new FileReader("links.html"));
+					BufferedReader input = new BufferedReader(new FileReader(extractlinksdothtml.filename));
 				while(true) {
 					String line=input.readLine();
 					if(line == null) break;
