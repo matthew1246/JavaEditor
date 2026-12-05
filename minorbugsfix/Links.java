@@ -21,7 +21,8 @@ public class Links {
 	//private List<String> sublinks = new ArrayList<String>();
 	public Links() {
 		try {
-			BufferedReader input = new BufferedReader(new InputStreamReader(ClassLoader.getSystemResourceAsStream("links.html")));
+			ExtractLinksDotHTML extractlinksdothtml=new ExtractLinksDotHTML();
+			BufferedReader input = new BufferedReader(new FileReader("links.html"));
 			while(true) {
 				String line=input.readLine();
 				if(line == null) break;
