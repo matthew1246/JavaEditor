@@ -759,14 +759,11 @@ System.getProperty("user.home")+File.separator+"load_program.ser";
 		*/	
 	}
 	public static String getDirectory(String filename) {
-		if(filename.endsWith(".java")) {
-			return filename.replaceAll("[^\\\\]+\\.java","");
-		}
-		else if(filename.endsWith(".jar")) {
-			return filename.replaceAll("[^\\\\]+\\.jar","");
-		}
-		else if(filename.endsWith(".xml")) {
-			return filename.replaceAll("[^\\\\]+\\.xml","");
+		if(filename.endsWith(".java") || filename.endsWith(".jar") || filename.endsWith(".xml")) {
+			int index = Math.max(filename.lastIndexOf('\\'), filename.lastIndexOf('/'));
+			if(index >= 0)
+				return filename.substring(0,index+1);
+			return "";
 		}
 		return filename;
 	}

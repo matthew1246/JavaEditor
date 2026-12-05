@@ -4,53 +4,77 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.Path;
 import java.io.InputStream;
-import java.net.URISyntaxException;
 import javax.swing.JOptionPane;
-import java.io.File;
 import java.net.URI;
 import java.util.jar.JarFile;
 import java.util.jar.JarEntry;
 public class ExtractLinksDotHTML {
-	public String filename;		
+	public String filename;
 	public boolean extracted() {
-		if(doesFileExist()) return true;
+		Path outputpath=getTargetPath();
+		if(outputpath == null)
+			return false;
+		filename=outputpath.toString();
+		if(doesFileExist())
+			return true;
 		try {
-			URI jarUri = ExtractLinksDotHTML.class.getProtectionDomain().getCodeSource().getLocation().toURI();
-			String jarPath = jarUri.getPath();
-			if(jarPath.startsWith("/"))
-				jarPath=jarPath.substring(1,jarPath.length());
-			// jarPath=replaceSeperators(jarPath);
-			String dir=Main.getDirectory(jarPath);
-			filename=addSeperator(dir)+"links.html";
-			Path outputpath=Paths.get(filename);
-			
-			boolean needsAdmin = isDriveRoot(dir) || !canWriteToDriveRoot(dir);
-			String resPath = ExtractLinksDotHTML.class.getPackage().getName().replace('.','/') + "/links.html";
-
-			if(!jarPath.isEmpty()) {
-				try(JarFile jf = new JarFile(jarPath)) {
+			Path jarPath=getJarPath();
+			Path dir=outputpath.getParent();
+			boolean admin = needsAdmin(dir);
+			if(jarPath != null) {
+				String resPath = getResourcePath();
+				try(JarFile jf = new JarFile(jarPath.toFile())) {
 					JarEntry entry = jf.getJarEntry(resPath);
 					if(entry == null)
 						entry = jf.getJarEntry("links.html");
-					if(entry != null) {
-						try(InputStream is = jf.getInputStream(entry)) {
-							copyJar(is,outputpath,needsAdmin);
-						}
-						return true;
+					if(entry == null)
+						return false;
+					try(InputStream is = jf.getInputStream(entry)) {
+						copyJar(is,outputpath,admin);
 					}
 				}
 			}
-			return false;
-		} catch (URISyntaxException ex) {
-			ex.printStackTrace();
-			return false;
+			else {
+				try(InputStream is = ExtractLinksDotHTML.class.getResourceAsStream("/links.html")) {
+					if(is == null)
+						return false;
+					copyJar(is,outputpath,admin);
+				}
+			}
+			return Files.exists(outputpath);
 		} catch (IOException ex) {
 			ex.printStackTrace();
 			return false;
 		}
 	}
+	public Path getJarPath() {
+		try {
+			URI jarUri = ExtractLinksDotHTML.class.getProtectionDomain().getCodeSource().getLocation().toURI();
+			Path path=Paths.get(jarUri);
+			return Files.isRegularFile(path) ? path : null;
+		} catch (Exception ex) {
+			return null;
+		}
+	}
+	public Path getTargetPath() {
+		Path jarPath=getJarPath();
+		Path dir=(jarPath != null && jarPath.getParent() != null) ? jarPath.getParent() : Paths.get("").toAbsolutePath();
+		return dir.resolve("links.html");
+	}
+	public String getResourcePath() {
+		Package pkg=ExtractLinksDotHTML.class.getPackage();
+		if(pkg != null && pkg.getName() != null && !pkg.getName().isEmpty())
+			return pkg.getName().replace('.','/') + "/links.html";
+		return "links.html";
+	}
+	public boolean needsAdmin(Path dir) {
+		if(dir == null)
+			return false;
+		return isDriveRoot(dir.toString()) || !canWriteToDriveRoot(dir.toString());
+	}
 	public boolean doesFileExist() {
-		return new File("links.html").exists();
+		Path outputpath=getTargetPath();
+		return outputpath != null && Files.exists(outputpath);
 	}
 	public String addSeperator(String dir) {
 		String seperator=Platform.separator();
@@ -69,7 +93,7 @@ public class ExtractLinksDotHTML {
 	}
 	public boolean canWriteToDriveRoot(String dir) {
 		try {
-			Path probe=Paths.get(dir+"extractlinksdothtml_probe.tmp");
+			Path probe=Paths.get(dir).resolve("extractlinksdothtml_probe.tmp");
 			Files.createFile(probe);
 			Files.delete(probe);
 			return true;
