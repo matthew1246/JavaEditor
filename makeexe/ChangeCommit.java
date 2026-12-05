@@ -28,14 +28,14 @@ public class ChangeCommit {
 	}
 	public boolean isDetachedHead() {
 		CommandLine commandline = new CommandLine();
-		Process process = commandline.run(getGitPrefix()+" rev-parse --abbrev-ref HEAD",root_directory);
+		Process process = commandline.run(getGitPrefix() + " rev-parse --abbrev-ref HEAD",root_directory);
 		DisplayOutput displayoutput = new DisplayOutput();
 		String branch = displayoutput.OneLine(process);
 		return branch != null && branch.trim().equals("HEAD");
 	}
 	public void gitswitchdash() {
 		CommandLine commandline = new CommandLine();
-		Process process = commandline.run(getGitPrefix()+" switch - 2>&1",root_directory);
+		Process process = commandline.run(getGitPrefix() + " switch - 2>&1",root_directory);
 		DisplayOutput displayoutput = new DisplayOutput();
 		output.setText(displayoutput.Multiline(process));
 		output.setCaretPosition(0);
@@ -51,9 +51,9 @@ public class ChangeCommit {
 		
 		try {
 			String[] command = new String[3];
-			command[0] = getGitPrefix();
+			command[0] = getGitPrefix().replace("\"", "");
 			command[1] = "log";
-			command[2] =  "--format=\\\"%h %s\\\"";
+			command[2] = "--format=%h %s";
 			Process process=Runtime.getRuntime().exec(command,null,new File(main.getDirectory(main.fileName)));
 			DisplayOutput displayoutput = new DisplayOutput();
 			String multiline = displayoutput.Multiline(process);
@@ -94,7 +94,7 @@ public class ChangeCommit {
 			if(selected == null || selected.equals("No output.") || selected.startsWith("<<")) return;
 			String hash = selected.split(" ")[0];
 			CommandLine commandline = new CommandLine();
-			Process process = commandline.run(getGitPrefix()+" checkout " + hash + " 2>&1",root_directory);
+			Process process = commandline.run(getGitPrefix() + " checkout " + hash + " 2>&1",root_directory);
 			DisplayOutput displayoutput = new DisplayOutput();
 			output.setText(displayoutput.Multiline(process));
 			output.setCaretPosition(0);
