@@ -22,43 +22,45 @@ public class Links {
 	public Links() {
 		try {
 			ExtractLinksDotHTML extractlinksdothtml=new ExtractLinksDotHTML();
-			BufferedReader input = new BufferedReader(new FileReader("links.html"));
-			while(true) {
-				String line=input.readLine();
-				if(line == null) break;
-				if(isSublink(line)) {
-					String sublink = getSublink(line);
-					String fullpackagename=sublink.replace(".html","").replace("/",".");
-					fullpackagenames.add(fullpackagename);
-					String package0= sublink.replaceAll("[^/]+\\.html","").replace("/",".");
-					if(package0.endsWith("."))
-						package0 = package0.substring(0,(package0.length()-1));
-					String[] subpackages = package0.split("\\.");
-					String packagewithdot = "";	
-					for(int i = 0; i < subpackages.length; i++) {
-						packagewithdot+=subpackages[i];	
-						subpackage.add(packagewithdot);
-						packagewithdot+=".";
+			if(extractlinksdothtml.extracted()) {
+					BufferedReader input = new BufferedReader(new FileReader("links.html"));
+				while(true) {
+					String line=input.readLine();
+					if(line == null) break;
+					if(isSublink(line)) {
+						String sublink = getSublink(line);
+						String fullpackagename=sublink.replace(".html","").replace("/",".");
+						fullpackagenames.add(fullpackagename);
+						String package0= sublink.replaceAll("[^/]+\\.html","").replace("/",".");
+						if(package0.endsWith("."))
+							package0 = package0.substring(0,(package0.length()-1));
+						String[] subpackages = package0.split("\\.");
+						String packagewithdot = "";	
+						for(int i = 0; i < subpackages.length; i++) {
+							packagewithdot+=subpackages[i];	
+							subpackage.add(packagewithdot);
+							packagewithdot+=".";
+						}
+								
+						List<String> package1=packagesandclasses.get(package0);
+						if(package1 == null) {
+							package1 = new ArrayList<String>();
+						}		
+						
+						//sublinks.add(sublink);
+						String with_capitols = getClassWithCapitols(sublink);
+						package1.add(with_capitols);
+						packagesandclasses.put(package0,package1);
+						String class_one = getClass(sublink);
+						HashMap<String,String> hashmapwithcapitols =hashmap.get(class_one);
+						if(hashmapwithcapitols == null) {
+							hashmapwithcapitols = new HashMap<String,String>();
+						}
+						hashmapwithcapitols.put(with_capitols,sublink);
+						hashmap.put(class_one,hashmapwithcapitols);
+						
+						createInnerPackages();
 					}
-							
-					List<String> package1=packagesandclasses.get(package0);
-					if(package1 == null) {
-						package1 = new ArrayList<String>();
-					}		
-					
-					//sublinks.add(sublink);
-					String with_capitols = getClassWithCapitols(sublink);
-					package1.add(with_capitols);
-					packagesandclasses.put(package0,package1);
-					String class_one = getClass(sublink);
-					HashMap<String,String> hashmapwithcapitols =hashmap.get(class_one);
-					if(hashmapwithcapitols == null) {
-						hashmapwithcapitols = new HashMap<String,String>();
-					}
-					hashmapwithcapitols.put(with_capitols,sublink);
-					hashmap.put(class_one,hashmapwithcapitols);
-					
-					createInnerPackages();
 				}
 			}
 			/*for(int i = 0; i < sublinks.size(); i++) {
