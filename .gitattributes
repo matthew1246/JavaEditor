@@ -1,5 +1,6 @@
 * text=auto
 *.exe filter=lfs diff=lfs merge=lfs -text
 *.jar filter=lfs diff=lfs merge=lfs -text
+minorbugsfix/Main.jar !filter !diff !merge -text
 opencode filter=lfs diff=lfs merge=lfs -text
 opencode.exe filter=lfs diff=lfs merge=lfs -text
