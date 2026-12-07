@@ -30,6 +30,7 @@ public class ExtractLinksDotHTML {
 					if(entry == null)
 						return false;
 					try(InputStream is = jf.getInputStream(entry)) {
+						JOptionPane.showMessageDialog(null,"Extract links.html from Jar");
 						copyJar(is,outputpath,admin);
 					}
 				}
