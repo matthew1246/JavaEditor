@@ -232,7 +232,7 @@ public class PowershellOnePackage implements Powershell {
 			JOptionPane.showMessageDialog(null,"Create jar folder location is:"+createJarFolderLocation);
 			
 			main_class2 = filename.getJarFileName(javaversionnumber);
-			output2.write("START /B /WAIT cmd.exe /c jar cfm "+createJarFolderLocation+main_class2+".jar mf.txt -C jars . "+packager.getPackageName().replace(".","\\"));
+			output2.write("START /B /WAIT cmd.exe /c "+"\""+System.getProperty("java.home")+"\\bin\\jar.exe\" cfm "+createJarFolderLocation+main_class2+".jar mf.txt -C jars . "+packager.getPackageName().replace(".","\\"));
 			folderPlusFileName=createJarFolderLocation+main_class2+".jar";
 		
 			output2.write("\n");

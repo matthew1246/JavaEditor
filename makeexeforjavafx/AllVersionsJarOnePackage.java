@@ -73,7 +73,7 @@ public class AllVersionsJarOnePackage extends AllVersionsJar {
 			for(String jar:jars) {
 				try {
 					// jar = getFileName(jar);
-					Process process=commandline.run("jar xf "+jar,dir+"jars");
+					Process process=commandline.run("\""+System.getProperty("java.home")+"\\bin\\jar.exe\" xf "+jar,dir+"jars");
 					process.waitFor();
 					//output.write(" "+jar);
 				} catch(InterruptedException ex) {
@@ -148,7 +148,7 @@ public class AllVersionsJarOnePackage extends AllVersionsJar {
 			JOptionPane.showMessageDialog(null,"Create jar folder location is:"+createJarFolder);
 			
 			String jarname=filename.getJarFileName(javaversionnumber);
-			String input = "jar cfm "+createJarFolder+jarname+".jar mf.txt -C jars . "+packager.getPackageName().replace(".","\\");	
+			String input = "\""+System.getProperty("java.home")+"\\bin\\jar.exe\" cfm "+createJarFolder+jarname+".jar mf.txt -C jars . "+packager.getPackageName().replace(".","\\");	
 			
 			JOptionPane.showMessageDialog(null,input);
 			CommandLine commandline = new CommandLine();

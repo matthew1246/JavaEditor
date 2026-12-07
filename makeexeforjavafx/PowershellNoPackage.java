@@ -238,7 +238,7 @@ public class PowershellNoPackage implements Powershell {
 				createJarFolderLocation=createJarFolderLocation+"\\";
 			JOptionPane.showMessageDialog(null,"Create jar location is:"+createJarFolderLocation);
 			String jarFile=filename.getJarFileName(javaversionnumber);
-			output2.write("START /B /WAIT cmd.exe /c jar cfm "+createJarFolderLocation+jarFile+".jar mf.txt .");
+			output2.write("START /B /WAIT cmd.exe /c "+"\""+System.getProperty("java.home")+"\\bin\\jar.exe\" cfm "+createJarFolderLocation+jarFile+".jar mf.txt .");
 			fileName=createJarFolderLocation+jarFile+".jar";
 				
 			output2.write("\n");

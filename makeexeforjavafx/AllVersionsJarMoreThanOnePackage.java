@@ -63,7 +63,7 @@ protected Packager packager;
 				for(String jar:jars) {
 					try {
 						// jar = main.getFileName(jar);
-						Process process=commandline.run("jar xf "+jar,dir);
+						Process process=commandline.run("\""+System.getProperty("java.home")+"\\bin\\jar.exe\" xf "+jar,dir);
 						process.waitFor();
 						//output.write(" "+jar);
 					} catch (InterruptedException ex) {
@@ -80,7 +80,7 @@ protected Packager packager;
 					try {
 						// jar = getFileName(jar);
 						// Process process=commandline.run("jar xf "+jar,dir+"jars");
-						Process process=commandline.run("jar xf "+jar,dir);
+						Process process=commandline.run("\""+System.getProperty("java.home")+"\\bin\\jar.exe\" xf "+jar,dir);
 						process.waitFor();
 						//output.write(" "+jar);
 					} catch(InterruptedException ex) {

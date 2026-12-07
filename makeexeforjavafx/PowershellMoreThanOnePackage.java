@@ -244,7 +244,7 @@ public class PowershellMoreThanOnePackage implements Powershell {
 			JOptionPane.showMessageDialog(null,"Create jar location is:"+createJarFolder);
 			main_class3=filename.getJarFileName(javaversionnumber);
 			
-			output2.write("START /B /WAIT cmd.exe /c jar cfm "+createJarFolder+main_class3+".jar mf.txt .");
+			output2.write("START /B /WAIT cmd.exe /c "+"\""+System.getProperty("java.home")+"\\bin\\jar.exe\" cfm "+createJarFolder+main_class3+".jar mf.txt .");
 			folderPlusFileName=createJarFolder+main_class3+".jar";
 			
 			output2.write("\n");
