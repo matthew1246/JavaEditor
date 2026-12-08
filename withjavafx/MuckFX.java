@@ -1,6 +1,9 @@
 import javax.swing.*;
 import java.awt.event.*;
 public class MuckFX {
+	public static void main(String[] args) {
+		MuckFX muckfx=new MuckFX(new LinksFX());
+	}
 	public LinksFX links;;
 	public JFrame frame;
 	public JButton button;
