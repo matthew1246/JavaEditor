@@ -7771,8 +7771,6 @@ class MyCaretListener implements CaretListener {
 		this.textarea = textarea;
 	}
 	public void caretUpdate(CaretEvent e) {
-		caret_tracker.add(textarea.getCaretPosition());
-		
 		CurlyBraceKeyListener curlybracekeylistener = null;
 		KeyListener[] keylisteners=textarea.getKeyListeners();
 		for(KeyListener keylistener:keylisteners) {
@@ -7785,6 +7783,7 @@ class MyCaretListener implements CaretListener {
 			}
 		}				
 		if(!curlybracekeylistener.is_content_update) {
+			caret_tracker.add(textarea.getCaretPosition());
 			String text = textarea.getText();
 			int position = textarea.getCaretPosition();
 			if(text.length() >= (position+1))
@@ -7795,19 +7794,22 @@ class MyCaretListener implements CaretListener {
 	}
 }
 class Caret_Tracker {
-	public List<Integer> caret_tracker=new ArrayList<Integer>();	
-	public int selected = 0;
+	public Deque<Integer> future=new ArrayDeque<>();
+	public Deque<Integer> caret_tracker=new ArrayDeque<Integer>();
+	public int selected = -1;
 	public void add(int caretposition) {
-		caret_tracker.add(caretposition);
+		caret_tracker.push(selected);
+		selected=caretposition;
 	}
 	public int getPrevious() {
-		if(selected == 0)
-			selected = caret_tracker.size()-1;
-		selected--;
-		return caret_tracker.get(selected);
+		future.push(selected);
+		selected=caret_tracker.pop();	
+		
+		return selected;
 	}
 	public int getNext() {
-		selected++;
-		return caret_tracker.get(selected);
+		caret_tracker.push(selected);
+		selected=future.pop();
+		return selected;
 	}
 }

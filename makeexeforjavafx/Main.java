@@ -7785,19 +7785,22 @@ class MyCaretListener implements CaretListener {
 	}
 }
 class Caret_Tracker {
-	public List<Integer> caret_tracker=new ArrayList<Integer>();	
-	public int selected = 0;
+	public Deque<Integer> future=new ArrayDeque<>();
+	public Deque<Integer> caret_tracker=new ArrayDeque<Integer>();
+	public int selected = -1;
 	public void add(int caretposition) {
-		caret_tracker.add(caretposition);
+		caret_tracker.push(selected);
+		selected=caretposition;
 	}
 	public int getPrevious() {
-		if(selected == 0)
-			selected = caret_tracker.size()-1;
-		selected--;
-		return caret_tracker.get(selected);
+		future.push(selected);
+		selected=caret_tracker.pop();	
+		
+		return selected;
 	}
 	public int getNext() {
-		selected++;
-		return caret_tracker.get(selected);
+		caret_tracker.push(selected);
+		selected=future.pop();
+		return selected;
 	}
 }
