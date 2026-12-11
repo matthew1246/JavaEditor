@@ -401,6 +401,7 @@ System.getProperty("user.home")+File.separator+"load_program.ser";
 										
 		setLayout();
 		
+		MigrationTabs migrationtabs=new MigrationTabs(this);
 		if(fileName.equals("")) {
 	
 			JTextArea textarea2 = new JTextAreaGroup();

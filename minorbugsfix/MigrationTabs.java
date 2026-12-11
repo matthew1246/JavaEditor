@@ -1,0 +1,32 @@
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+public class MigrationTabs {
+	protected Main main;
+	public MigrationTabs(Main _main) {
+		this.main=_main;
+		Setup();
+	}
+	public void Setup() {
+		List<String> existingtabs=new ArrayList<String>();
+		StoreSelectedFile storeselectedfile=new StoreSelectedFile();
+		List<String> tabs=storeselectedfile.getTabs();
+		if(tabs.size() > 0) {
+			for(String tab:tabs) {
+				Path path=Paths.get(tab);
+				if(Files.exists(path)) 
+					existingtabs.add(tab);
+			}
+	
+			storeselectedfile.setTabs(existingtabs);
+			if(existingtabs.size() == 0) {
+				File backup = new File(storeselectedfile.getBackupDir() + File.separator + "backup.txt");
+				backup.delete();
+				main.fileName="";
+			}
+		}
+	}
+}

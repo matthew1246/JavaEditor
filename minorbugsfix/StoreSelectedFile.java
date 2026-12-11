@@ -194,7 +194,7 @@ public class StoreSelectedFile {
 		}
 	}
 	private NoDuplicate noduplicate = new NoDuplicate();
-	private String getBackupDir() {
+	public String getBackupDir() {
 		String userDir = System.getProperty("user.dir");
 		if(userDir.replace("\\","").matches("[a-zA-Z]:")) {
 			return System.getProperty("user.home");
