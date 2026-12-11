@@ -413,6 +413,7 @@ public class Main {
 										
 		setLayout();
 		
+		MigrationTabs migrationtabs=new MigrationTabs(this);
 		if(fileName.equals("")) {
 	
 			JTextArea textarea2 = new JTextAreaGroup();

@@ -392,6 +392,7 @@ System.getProperty("user.home")+File.separator+"load_program.ser";
 		startercombobox = new StarterJComboBox(this);
 		
 		setLayout();
+		MigrationTabs migrationtabs=new MigrationTabs(this);
 		if(fileName.equals("")) {
 	
 			JTextArea textarea2 = new JTextAreaGroup();

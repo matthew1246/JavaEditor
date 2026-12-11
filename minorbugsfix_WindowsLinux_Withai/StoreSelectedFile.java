@@ -194,7 +194,7 @@ public class StoreSelectedFile {
 		}
 	}
 	private NoDuplicate noduplicate = new NoDuplicate();
-	private String getBackupDir() {
+	public String getBackupDir() {
 		return Platform.settingsFolder();
 	}
 	public void set(String filenameandpath) {
