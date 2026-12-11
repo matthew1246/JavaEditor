@@ -12,10 +12,10 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [],
-    "starterclass": "C:\\Users\\siyue\\Documents\\Main.java",
+    "starterclass": "C:\\Users\\Matth\\Documents\\Main.java",
     "jars": [],
     "fileNames": [
-      "C:\\Users\\siyue\\Documents\\Main.java"
+      "C:\\Users\\Matth\\Documents\\Main.java"
     ],
     "caretposition": 0
   },
