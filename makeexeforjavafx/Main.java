@@ -1928,19 +1928,24 @@ StoreSelectedFile storeselectedfile = new StoreSelectedFile();
 		rightarrow.addActionListener((ev) -> {
 			JScrollPane jscrollpane2=(JScrollPane)tabbedpane.getSelectedComponent();
 			JTextArea textarea2=(JTextArea)jscrollpane2.getViewport().getView();
+			((CurlyBraceKeyListener)JTextAreaGroup.findCurlyBraceKeyListener(textarea2)).is_content_update=true;			
 		
 			MyCaretListener mycaretlistener2=(MyCaretListener)textarea2.getCaretListeners()[0];
 			int selection=mycaretlistener2.caret_tracker.getNext();
 			textarea2.setCaretPosition(selection);
 			textarea2.requestFocusInWindow();
+			((CurlyBraceKeyListener)JTextAreaGroup.findCurlyBraceKeyListener(textarea2)).is_content_update=false;			
 		});
 		leftarrow.addActionListener((ev) -> {
 			JScrollPane jscrollpane2=(JScrollPane)tabbedpane.getSelectedComponent();
 			JTextArea textarea2=(JTextArea)jscrollpane2.getViewport().getView();
+			((CurlyBraceKeyListener)JTextAreaGroup.findCurlyBraceKeyListener(textarea2)).is_content_update=true;			
+			
 			MyCaretListener mycaretlistener2=(MyCaretListener)textarea2.getCaretListeners()[0];
 			int selection=mycaretlistener2.caret_tracker.getPrevious();
 			textarea2.setCaretPosition(selection);
 			textarea2.requestFocusInWindow();
+			((CurlyBraceKeyListener)JTextAreaGroup.findCurlyBraceKeyListener(textarea2)).is_content_update=false;			
 		});
 		tabbedpane.addMouseListener(new MouseAdapter() {
 			@Override
@@ -7761,8 +7766,6 @@ class MyCaretListener implements CaretListener {
 		this.textarea = textarea;
 	}
 	public void caretUpdate(CaretEvent e) {
-		caret_tracker.add(textarea.getCaretPosition());
-		
 		CurlyBraceKeyListener curlybracekeylistener = null;
 		KeyListener[] keylisteners=textarea.getKeyListeners();
 		for(KeyListener keylistener:keylisteners) {
@@ -7775,6 +7778,7 @@ class MyCaretListener implements CaretListener {
 			}
 		}				
 		if(!curlybracekeylistener.is_content_update) {
+			caret_tracker.add(textarea.getCaretPosition());
 			String text = textarea.getText();
 			int position = textarea.getCaretPosition();
 			if(text.length() >= (position+1))

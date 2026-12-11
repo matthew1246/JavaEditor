@@ -1909,19 +1909,24 @@ StoreSelectedFile storeselectedfile = new StoreSelectedFile();
 		rightarrow.addActionListener((ev) -> {
 			JScrollPane jscrollpane2=(JScrollPane)tabbedpane.getSelectedComponent();
 			JTextArea textarea2=(JTextArea)jscrollpane2.getViewport().getView();
+			((CurlyBraceKeyListener)JTextAreaGroup.findCurlyBraceKeyListener(textarea2)).is_content_update=true;			
 		
 			MyCaretListener mycaretlistener2=(MyCaretListener)textarea2.getCaretListeners()[0];
 			int selection=mycaretlistener2.caret_tracker.getNext();
 			textarea2.setCaretPosition(selection);
 			textarea2.requestFocusInWindow();
+			((CurlyBraceKeyListener)JTextAreaGroup.findCurlyBraceKeyListener(textarea2)).is_content_update=false;			
 		});
 		leftarrow.addActionListener((ev) -> {
 			JScrollPane jscrollpane2=(JScrollPane)tabbedpane.getSelectedComponent();
 			JTextArea textarea2=(JTextArea)jscrollpane2.getViewport().getView();
+			((CurlyBraceKeyListener)JTextAreaGroup.findCurlyBraceKeyListener(textarea2)).is_content_update=true;			
+			
 			MyCaretListener mycaretlistener2=(MyCaretListener)textarea2.getCaretListeners()[0];
 			int selection=mycaretlistener2.caret_tracker.getPrevious();
 			textarea2.setCaretPosition(selection);
 			textarea2.requestFocusInWindow();
+			((CurlyBraceKeyListener)JTextAreaGroup.findCurlyBraceKeyListener(textarea2)).is_content_update=false;			
 		});
 		tabbedpane.addMouseListener(new MouseAdapter() {
 			@Override
