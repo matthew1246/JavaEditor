@@ -17,11 +17,15 @@ public class MigrationTabs {
 		List<String> tabs=storeselectedfile.getTabs();
 		if(tabs.size() > 0) {
 			for(String tab:tabs) {
+				System.out.println("tab:"+tab);
 				Path path=Paths.get(tab);
 				if(Files.exists(path)) 
 					existingtabs.add(tab);
 			}
-	
+			System.out.println("backup.txt:"+storeselectedfile.getBackupDir());
+			for(String existingtab:existingtabs) {
+				System.out.println("existingtab:"+existingtab);
+			}
 			storeselectedfile.setTabs(existingtabs);
 			if(existingtabs.size() == 0) {
 				JOptionPane.showMessageDialog(null,"reset tabs");
