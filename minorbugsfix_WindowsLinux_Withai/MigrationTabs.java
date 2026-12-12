@@ -1,3 +1,4 @@
+import javax.swing.JOptionPane;
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -23,6 +24,7 @@ public class MigrationTabs {
 	
 			storeselectedfile.setTabs(existingtabs);
 			if(existingtabs.size() == 0) {
+				JOptionPane.showMessageDialog(null,"reset tabs");
 				File backup = new File(storeselectedfile.getBackupDir() + File.separator + "backup.txt");
 				backup.delete();
 				main.fileName="";
