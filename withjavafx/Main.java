@@ -2235,7 +2235,7 @@ StoreSelectedFile storeselectedfile = new StoreSelectedFile();
 				textarea2.setText(startercode.getNormalJava());
 			});
 		});			
-		compileforjavafx.addActionListener( new ActionListener() {
+		compileforjavafx.addActionListener( new ActionListener() {										
 			public void actionPerformed(ActionEvent e) {
 				int caretposition=rememberPosition(fileName,textarea);
 				JTextAreaGroup textarea3=(JTextAreaGroup)textarea;
@@ -2256,7 +2256,7 @@ StoreSelectedFile storeselectedfile = new StoreSelectedFile();
 							CommandLine commandline = new CommandLine();
 					
 							String main_class = fileName.replaceAll(".+\\\\","");						
-							main_class =main_class.replaceAll("\\.java","");					
+							main_class =main_class.replaceAll("\\.java","");
 					
 							String[] options={"Yes","No"};
 							int option2=JOptionPane.showOptionDialog(null,"Compile for JavaFX?","Make for JavaFX",JOptionPane.YES_NO_OPTION,JOptionPane.QUESTION_MESSAGE,null,options,options[1]);
@@ -2392,39 +2392,41 @@ StoreSelectedFile storeselectedfile = new StoreSelectedFile();
 										}
 									}
 								}
-						}
-						else {
-							// Current file has no package name. Check if any other file has a package name.
-							boolean anyOtherHasPackage = false;
-							for(String file : filelistmodifier.fullpath) {
-								Packager packagerOther = new Packager(file);
-								if(packagerOther.containsPackage()) {
-									anyOtherHasPackage = true;
-									break;
-								}
 							}
-							if(anyOtherHasPackage) {
-								int option = JOptionPane.showOptionDialog(null,"Remove package names from all other files in same folder?","Remove packages?",JOptionPane.YES_NO_OPTION,JOptionPane.QUESTION_MESSAGE,null,options,options[1]);
-								if(option == JOptionPane.YES_OPTION) {
-									try {
-										for(String file : filelistmodifier.fullpath) {
-											Packager packagerOther = new Packager(file);
-											if(packagerOther.containsPackage()) {
-												String content = Files.readString(Paths.get(file));
-												content = content.replaceFirst("(?s)^\\s*package\\s+[^;]+;\\s*", "");
-												Files.writeString(Paths.get(file), content);
+							else {
+								// Current file has no package name. Check if any other file has a package name.
+								boolean anyOtherHasPackage = false;
+								for(String file : filelistmodifier.fullpath) {
+									Packager packagerOther = new Packager(file);
+									if(packagerOther.containsPackage()) {
+										anyOtherHasPackage = true;
+										break;
+									}
+								}
+								if(anyOtherHasPackage) {
+									int option = JOptionPane.showOptionDialog(null,"Remove package names from all other files in same folder?","Remove packages?",JOptionPane.YES_NO_OPTION,JOptionPane.QUESTION_MESSAGE,null,options,options[1]);
+									if(option == JOptionPane.YES_OPTION) {
+										try {
+											for(String file : filelistmodifier.fullpath) {
+												// Need fixing!
+												Packager packagerOther = new Packager(file);
+												if(packagerOther.containsPackage()) {
+													String content = Files.readString(Paths.get(file));
+													content = content.replaceFirst("(?s)^\\s*package\\s+[^;]+;\\s*", "");
+													Files.writeString(Paths.get(file), content);
+												}
 											}
+											JOptionPane.showMessageDialog(null,"Package names removed");
+										} catch (Exception ex) {
+											ex.printStackTrace();
 										}
-										JOptionPane.showMessageDialog(null,"Package names removed");
-									} catch (Exception ex) {
-										ex.printStackTrace();
 									}
 								}
 							}
-						}
-						JOptionPane.showMessageDialog(null,"Output location of Jar: "+classpath);
+							JOptionPane.showMessageDialog(null,"Output location of Jar: "+classpath);
 							
 							StoreSelectedFile storeselectedfile = new StoreSelectedFile();
+							storeselectedfile.set(fileName);
 							storeselectedfile.setCaretPosition(fileName,caretposition);
 							
 							Preferences preferences=storeselectedfile.get(fileName);
@@ -2469,6 +2471,10 @@ StoreSelectedFile storeselectedfile = new StoreSelectedFile();
 								CompileErrors compileerrors = new CompileErrors(Main.this,lines);		
 							}
 							maven.Change(fileName);
+							threecomboboxes.load(fileName);
+							expandable.open();
+							startercombobox.Change(fileName);
+							git.Change(fileName);
 						}
 						else {
 							JOptionPane.showMessageDialog(null,"No filename saved.");
