@@ -23,6 +23,10 @@ public class StoreSelectedFile {
 		}
 		System.out.println();
 	}
+	public String getBackupDir() {
+		File file=new File(System.getProperty("user.home"));
+		return file.getAbsolutePath();
+	}
 	public List<String> getStartupComboBox(String fileName) {
 		Preferences preferences=getBackup().get(fileName);
 		HashSet<String> hashset = new HashSet<String>();
