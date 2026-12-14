@@ -397,6 +397,8 @@ System.getProperty("user.home")+File.separator+"load_program.ser";
 		startercombobox = new StarterJComboBox(this);
 		
 		setLayout();
+		
+		MigrationTabs migrationtabs=new MigrationTabs(this);
 		if(fileName.equals("")) {
 	
 			JTextArea textarea2 = new JTextAreaGroup();
@@ -5469,7 +5471,6 @@ class Expandable {
  		jtree.addMouseListener(ml);
  	}
 }
-
 class OpenDefaultContent {
 	private String fileName = "";
 	private String lines = "";
@@ -5482,47 +5483,50 @@ class OpenDefaultContent {
 		this.fileName = storeselectedfile.get();
 		File file2 = new File(fileName); 
 		if(!file2.exists()) {
-			String home=System.getProperty("user.home");
-			String baseDir = "";
-			String[] documentsfolders = new String[] { "Documents", "My Documents" };
-			for(String documentsfolder:documentsfolders) {
-				File documentsfile = new File(home + File.separator + documentsfolder);
-				if(documentsfile.isDirectory()) {
-					baseDir = documentsfile.getPath();
-					break;
+			if(Contains()) {
+				// Contains() already finds this.fileName
+				storeselectedfile.set(this.fileName);	
+				setLines(this.fileName);
+				return;
+			}
+			else {
+				String home=System.getProperty("user.home");
+				String baseDir = "";
+				String[] documentsfolders = new String[] { "Documents", "My Documents" };
+				for(String documentsfolder:documentsfolders) {
+					File documentsfile = new File(home + File.separator + documentsfolder);
+					if(documentsfile.isDirectory()) {
+						baseDir = documentsfile.getPath();
+						break;
+					}
 				}
+				if(baseDir.equals(""))
+					baseDir = home;
+				if(!baseDir.endsWith(File.separator))
+					baseDir=baseDir+File.separator;
+				this.fileName =baseDir + "Main.java";
+				File mainFile = new File(this.fileName);
+				if(!mainFile.exists()) {
+					PrintWriter filewriter2 = new PrintWriter(mainFile);
+					StarterCode startercode=new StarterCode();
+					filewriter2.println(startercode.getNormalJava());
+					filewriter2.close();
+				}
+				FileReader filereader2 = new FileReader(mainFile);
+				char[] chars2 = new char[(int)mainFile.length()];
+				filereader2.read(chars2);
+				filereader2.close();
+				lines = new String(chars2);
+				storeselectedfile.set(this.fileName);
+				List<String> tabs=new ArrayList<String>();
+				tabs.add(this.fileName);
+				storeselectedfile.setTabs(tabs);
+				storeselectedfile.setStarterClass(this.fileName);
+				return;
 			}
-			if(baseDir.equals(""))
-				baseDir = home;
-			if(!baseDir.endsWith(File.separator))
-				baseDir=baseDir+File.separator;
-			this.fileName =baseDir + "Main.java";
-			File mainFile = new File(this.fileName);
-			if(!mainFile.exists()) {
-				PrintWriter filewriter2 = new PrintWriter(mainFile);
-				StarterCode startercode=new StarterCode();
-				filewriter2.println(startercode.getNormalJava());
-				filewriter2.close();
-			}
-			FileReader filereader2 = new FileReader(mainFile);
-			char[] chars2 = new char[(int)mainFile.length()];
-			filereader2.read(chars2);
-			filereader2.close();
-			lines = new String(chars2);
-			storeselectedfile.set(this.fileName);
-			List<String> tabs=new ArrayList<String>();
-			tabs.add(this.fileName);
-			storeselectedfile.setTabs(tabs);
-			storeselectedfile.setStarterClass(this.fileName);
-			return;
 		}
 		
-		FileReader filereader = new FileReader(file2);
-		CharBuffer chars = CharBuffer.allocate((int)file2.length());
-		filereader.read(chars);
-		filereader.close();
-		chars.flip();
-		lines=chars.toString();
+		setLines(file2);
 		
 		} catch(IOException ex) {
 			ex.printStackTrace();
@@ -5544,15 +5548,43 @@ class OpenDefaultContent {
 			ex.printStackTrace();
 		}
 	}
+	public boolean Contains() {
+		StoreSelectedFile storeselectedfile=new StoreSelectedFile();
+		List<String> tabs=storeselectedfile.getTabs();
+		for(String filename:tabs) {
+			File file=new File(filename);
+			if(file.exists()) {
+				this.fileName=filename;
+				return true;
+			}
+		}
+		return false;
+	}
 	public String getFileName() {
 		return fileName;
 	}
 	public String getString() {
 		return lines;
 	}
+	public void setLines(String filename) {
+		File file2=new File(filename);
+		setLines(file2);
+	}
+	public void setLines(File file2) {
+		try {
+			FileReader filereader = new FileReader(file2);
+			CharBuffer chars = CharBuffer.allocate((int)file2.length());
+			filereader.read(chars);
+			filereader.close();
+			chars.flip();
+			lines=chars.toString();
+		} catch (FileNotFoundException ex) {
+			ex.printStackTrace();
+		} catch (IOException ex) {
+			ex.printStackTrace();
+		}
+	}
 }
-
-
 class SaveActionListener implements ActionListener {
 	private Main main;
 	public SaveActionListener(Main main) {
