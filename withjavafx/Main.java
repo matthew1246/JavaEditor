@@ -5012,6 +5012,7 @@ class OpenDefaultContent {
 				// Contains() already finds this.fileName
 				storeselectedfile.set(this.fileName);	
 				setLines(this.fileName);
+				return;
 			}
 			else {
 				String userDir = System.getProperty("user.dir");
