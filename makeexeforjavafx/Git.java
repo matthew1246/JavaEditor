@@ -82,11 +82,39 @@ public class Git {
 		JOptionPane.showMessageDialog(null,"Can't show Git features for Matthew Java Editor.");
 		return false;	
 	}
+	public void ensureGitBashDotExe() {
+		if(gitbashdotexe == null || gitbashdotexe.equals("")) {
+			isGitInstalled=isGitInstalled();
+			setWhereIsGitBashDotExeBackgroundThread();
+		}
+	}
+	public String getDirectoryFromFile(String fileName) {
+		if(fileName == null || fileName.equals(""))
+			return System.getProperty("user.home");
+		String parent = new File(fileName).getParent();
+		if(parent == null || parent.equals(""))
+			return System.getProperty("user.home");
+		return parent;
+	}
+	public String getGitBashDirectory() {
+		String fileName = isMainSet() ? getMain().fileName : "";
+		isFileInsideGitRepository=isFileInsideGitRepository(fileName);
+		if(isFileInsideGitRepository) {
+			if(root_directory == null || root_directory.equals("") || !new File(root_directory).isDirectory())
+				setDirectoryAndRootDirectory(fileName);
+			if(root_directory != null && !root_directory.equals("") && new File(root_directory).isDirectory())
+				return root_directory;
+		}
+		root_directory=System.getProperty("user.home");
+		if(fileName == null || fileName.equals(""))
+			directory=root_directory;
+		return root_directory;
+	}
 	public boolean isFileInsideGitRepository(String fileName) {
-		if(fileName.equals(""))
+		if(fileName == null || fileName.equals(""))
 			return false;
 				
-		directory=fileName.replaceAll("[^\\\\]+\\.java","");
+		directory=getDirectoryFromFile(fileName);
 		if(isGitInstalled) { // Not use Portable Git.
 			CommandLine commandline = new CommandLine();
 			Process process=commandline.run("git rev-parse --show-toplevel",directory);
@@ -120,15 +148,22 @@ public class Git {
             }
 
 	public void Change(String fileName) {
+		ensureGitBashDotExe();
 		isFileInsideGitRepository=isFileInsideGitRepository(fileName);
 		if(isFileInsideGitRepository) {
 			setDirectoryAndRootDirectory(fileName);
-			if(frame == null) {
-				setLayout();
-		      		setListeners();
-	      		}
-		      	frame.setTitle(whichBranchOpened());
-	      	}
+		}
+		else {
+			directory=getDirectoryFromFile(fileName);
+			root_directory=System.getProperty("user.home");
+			whichbranchopened="";
+		}
+		if(frame == null && gitbashdotexe != null && !gitbashdotexe.equals("")) {
+			setLayout();
+	      		setListeners();
+      		}
+      		if(frame != null)
+      			frame.setTitle(isFileInsideGitRepository ? whichBranchOpened() : "Git");
       	}
       	public boolean isGitInstalled;
       	public boolean isFileInsideGitRepository;
@@ -137,14 +172,19 @@ public class Git {
       	public void ChangeBackgroundThread(String fileName) {
      		isGitInstalled=isGitInstalled();
      		isGitBashDotExeFoundByBackgroundThread=setWhereIsGitBashDotExeBackgroundThread();
-               	if(isGitBashDotExeFoundByBackgroundThread) {
-     			isFileInsideGitRepository=isFileInsideGitRepository(fileName);
-     			if(isFileInsideGitRepository) {
+                	if(isGitBashDotExeFoundByBackgroundThread) {
+      			isFileInsideGitRepository=isFileInsideGitRepository(fileName);
+      			if(isFileInsideGitRepository) {
 	     			setDirectoryAndRootDirectory(fileName);
 	     			whichbranchopened=whichBranchOpened();
-     			}
-     		}		
-     	}
+      			}
+      			else {
+	     			directory=getDirectoryFromFile(fileName);
+	     			root_directory=System.getProperty("user.home");
+	     			whichbranchopened="";
+      			}
+      		}		
+      	}
       	public void ChangeEDT(String fileName) {
 	      	if(!isGitBashDotExeFoundByBackgroundThread) {
 	      		isGitBashDotExeFoundByBackgroundThread=setWhereIsGitBashDotExeEDT();
@@ -154,7 +194,7 @@ public class Git {
 				setLayout();
 		      		setListeners();
 	      		}
-		      	frame.setTitle(whichbranchopened);
+		      	frame.setTitle(isFileInsideGitRepository ? whichbranchopened : "Git");
 	      	}
       	}
       	public String getGitDotExe() {
@@ -346,14 +386,12 @@ public class Git {
 		});
 	}
 	public void gitWaitUntilFinish(String command) {
-		if(isFileInsideGitRepository) {
-			gitWaitUntilFinish(command,root_directory);
-		}
-		else {
-			gitWaitUntilFinish(command,System.getProperty("user.home"));
-		}
+		gitWaitUntilFinish(command,getGitBashDirectory());
 	}
 	public void gitWaitUntilFinish(String command,String directory) {
+		ensureGitBashDotExe();
+		if(gitbashdotexe == null || gitbashdotexe.equals(""))
+			return;
 		try {
 			/*	
 			//ProcessBuilder processbuilder = new ProcessBuilder(gitbashdotexe,"-c", echo+command+"; exec bash");
@@ -463,14 +501,12 @@ public class Git {
 		return substring;
 	}
 	public void git(String command) {
-		if(isFileInsideGitRepository) {
-			git(command,root_directory);
-		}
-		else {
-			git(command,System.getProperty("user.home"));
-		}
+		git(command,getGitBashDirectory());
 	}
 	public void git(String command,String directory) {
+		ensureGitBashDotExe();
+		if(gitbashdotexe == null || gitbashdotexe.equals(""))
+			return;
 		Thread thread = new Thread() {
 			public void run() {
 				CommandLine commandline = new CommandLine();
