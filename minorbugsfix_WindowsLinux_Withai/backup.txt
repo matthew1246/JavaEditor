@@ -12,13 +12,11 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [],
-    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\Main.java",
+    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\Main.java",
     "jars": [],
     "fileNames": [
-      "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\Main.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\StoreSelectedFile.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\MigrationTabs.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\MigrationTabs.java"
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Git.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\Main.java"
     ],
     "caretposition": 0
   },
@@ -33,17 +31,17 @@
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Git.java": {
     "isLocked": true,
-    "lockedStartupClass": "Main",
+    "lockedStartupClass": "MainDotJars",
     "startupcombobox": [
-      "Main",
       "Git",
       "GuaranteedLayout",
+      "Main",
       "MainDotJars"
     ],
     "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Git.java",
     "jars": [],
     "fileNames": [],
-    "caretposition": 5196
+    "caretposition": 15667
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Main.java": {
     "isLocked": true,
@@ -1250,12 +1248,13 @@
       "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\okhttp-3.0.0-RC1.jar"
     ],
     "fileNames": [],
-    "caretposition": 79408
+    "caretposition": 10016
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\Links.java": {
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "Links"
     ],
     "starterclass": "Links",
@@ -1267,6 +1266,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "ExtractJUnit"
     ],
     "starterclass": "",
@@ -1278,6 +1278,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "Muck"
     ],
     "starterclass": "",
@@ -1289,6 +1290,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "CompileErrors"
     ],
     "starterclass": "",
@@ -1312,6 +1314,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "StoreSelectedFile"
     ],
     "starterclass": "",
@@ -1322,7 +1325,7 @@
       "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\okhttp-3.0.0-RC1.jar"
     ],
     "fileNames": [],
-    "caretposition": 3286
+    "caretposition": 14213
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\customy\\src\\main\\java\\com\\the\\MSDOS.java": {
     "isLocked": false,
@@ -1393,6 +1396,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "NoDuplicate"
     ],
     "starterclass": "",
@@ -1409,6 +1413,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "VariableSuggestionBoxSelected"
     ],
     "starterclass": "",
@@ -1442,8 +1447,8 @@
     "isLocked": true,
     "lockedStartupClass": "Main",
     "startupcombobox": [
-      "Powershell",
-      "Main"
+      "Main",
+      "Powershell"
     ],
     "starterclass": "",
     "jars": [
@@ -1459,6 +1464,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "SuggestionBoxSelected"
     ],
     "starterclass": "",
@@ -1492,6 +1498,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "XML"
     ],
     "starterclass": "",
@@ -1535,6 +1542,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "ThreeComboboxes"
     ],
     "starterclass": "",
@@ -1551,6 +1559,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "StarterJComboBox"
     ],
     "starterclass": "",
@@ -1567,6 +1576,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "AllClassesInFile"
     ],
     "starterclass": "",
@@ -1583,6 +1593,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "Preferences"
     ],
     "starterclass": "",
@@ -1721,6 +1732,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "FileListModifier"
     ],
     "starterclass": "",
@@ -1814,8 +1826,8 @@
     "isLocked": true,
     "lockedStartupClass": "Main",
     "startupcombobox": [
-      "Compile",
-      "Main"
+      "Main",
+      "Compile"
     ],
     "starterclass": "",
     "jars": [
@@ -1914,6 +1926,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "MatthewLayout"
     ],
     "starterclass": "",
@@ -2044,9 +2057,10 @@
     "caretposition": 2949
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\Git.java": {
-    "isLocked": false,
-    "lockedStartupClass": "",
+    "isLocked": true,
+    "lockedStartupClass": "Main",
     "startupcombobox": [
+      "Main",
       "Git"
     ],
     "starterclass": "",
@@ -2099,6 +2113,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "SeeAllGitChanges"
     ],
     "starterclass": "",
@@ -2416,7 +2431,9 @@
   "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\ComponentGridBagConstraints.java": {
     "isLocked": false,
     "lockedStartupClass": "",
-    "startupcombobox": [],
+    "startupcombobox": [
+      "Main"
+    ],
     "starterclass": "",
     "jars": [],
     "fileNames": [],
@@ -2444,6 +2461,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "NoFileOpen"
     ],
     "starterclass": "",
@@ -3390,6 +3408,7 @@
     "isLocked": true,
     "lockedStartupClass": "Main",
     "startupcombobox": [
+      "Main",
       "Maven",
       "Powershell",
       "AllClassesInFile",
@@ -3414,8 +3433,7 @@
       "Git",
       "XML",
       "Links",
-      "MatthewLayout",
-      "Main"
+      "MatthewLayout"
     ],
     "starterclass": "",
     "jars": [
@@ -3616,6 +3634,7 @@
     "isLocked": true,
     "lockedStartupClass": "Main",
     "startupcombobox": [
+      "Main",
       "Maven",
       "Powershell",
       "AllClassesInFile",
@@ -3641,8 +3660,7 @@
       "Git",
       "XML",
       "Links",
-      "MatthewLayout",
-      "Main"
+      "MatthewLayout"
     ],
     "starterclass": "",
     "jars": [
@@ -3834,6 +3852,7 @@
     "isLocked": true,
     "lockedStartupClass": "Main",
     "startupcombobox": [
+      "Main",
       "Maven",
       "Powershell",
       "AllClassesInFile",
@@ -3859,8 +3878,7 @@
       "Git",
       "XML",
       "Links",
-      "MatthewLayout",
-      "Main"
+      "MatthewLayout"
     ],
     "starterclass": "",
     "jars": [
@@ -3876,6 +3894,7 @@
     "isLocked": true,
     "lockedStartupClass": "Main",
     "startupcombobox": [
+      "Main",
       "Maven",
       "Powershell",
       "AllClassesInFile",
@@ -3901,8 +3920,7 @@
       "Git",
       "XML",
       "Links",
-      "MatthewLayout",
-      "Main"
+      "MatthewLayout"
     ],
     "starterclass": "",
     "jars": [
@@ -4954,6 +4972,94 @@
       "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\MuckFX.jar",
       "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\okhttp-3.0.0-RC1.jar",
       "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\okio-1.6.0.jar"
+    ],
+    "fileNames": [],
+    "caretposition": 0
+  },
+  "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\": {
+    "isLocked": false,
+    "lockedStartupClass": "",
+    "startupcombobox": [
+      "Main"
+    ],
+    "starterclass": "",
+    "jars": [],
+    "fileNames": [],
+    "caretposition": 14213
+  },
+  "C:\\Users\\Owner\\Documents\\networkmonitor\\Main.java": {
+    "isLocked": false,
+    "lockedStartupClass": "",
+    "startupcombobox": [
+      "NetworkMonitor",
+      "Main"
+    ],
+    "starterclass": "",
+    "jars": [],
+    "fileNames": [],
+    "caretposition": 105
+  },
+  "C:\\Users\\Owner\\Documents\\networkmonitor\\NetworkMonitor.java": {
+    "isLocked": false,
+    "lockedStartupClass": "",
+    "startupcombobox": [
+      "NetworkMonitor",
+      "Main"
+    ],
+    "starterclass": "",
+    "jars": [],
+    "fileNames": [],
+    "caretposition": 0
+  },
+  "C:\\Users\\Owner\\Documents\\git\\networkmonitor\\NetworkMonitor.java": {
+    "isLocked": false,
+    "lockedStartupClass": "",
+    "startupcombobox": [
+      "NetworkMonitor"
+    ],
+    "starterclass": "",
+    "jars": [],
+    "fileNames": [],
+    "caretposition": 0
+  },
+  "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\git.java": {
+    "isLocked": true,
+    "lockedStartupClass": "Main",
+    "startupcombobox": [
+      "Main",
+      "Links",
+      "ExtractJUnit",
+      "Muck",
+      "CompileErrors",
+      "StoreSelectedFile",
+      "MSDOS",
+      "NoDuplicate",
+      "VariableSuggestionBoxSelected",
+      "AllVersionsJar",
+      "Powershell",
+      "SuggestionBoxSelected",
+      "Maven",
+      "XML",
+      "ThreeComboboxes",
+      "StarterJComboBox",
+      "AllClassesInFile",
+      "Preferences",
+      "FileListModifier",
+      "CommandLine",
+      "Control_F",
+      "Compile",
+      "MatthewLayout",
+      "Git",
+      "SeeAllGitChanges",
+      "NoFileOpen",
+      "MainDotJars"
+    ],
+    "starterclass": "",
+    "jars": [
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\gson-2.10.1.jar",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\okio-1.6.0.jar",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Muck.jar",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\okhttp-3.0.0-RC1.jar"
     ],
     "fileNames": [],
     "caretposition": 0
