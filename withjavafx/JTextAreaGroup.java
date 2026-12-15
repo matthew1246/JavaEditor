@@ -19,6 +19,7 @@ import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import javax.swing.JOptionPane;
 import java.util.regex.Pattern;
 import java.util.regex.Matcher;
@@ -53,6 +54,7 @@ public class JTextAreaGroup extends JTextArea {
 		this.addMouseMotionListener(new MouseMotionAdapter() {
 			@Override
 			public void mouseMoved(MouseEvent me) {
+				if(me.isControlDown()) ctrlDown = true;
 				if(ctrlDown) {
 					int pos = viewToModel2D(me.getPoint());
 					if(pos >= 0 && pos < getText().length()) {
@@ -86,6 +88,18 @@ public class JTextAreaGroup extends JTextArea {
 		this.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mousePressed(MouseEvent me) {
+				ctrlDown = me.isControlDown();
+				if(ctrlDown) {
+					int pos = viewToModel2D(me.getPoint());
+					int[] bounds = getWordBounds(pos);
+					if(bounds != null) {
+						underlineStart = bounds[0];
+						underlineEnd = bounds[1];
+					} else {
+						underlineStart = -1;
+						underlineEnd = -1;
+					}
+				}
 				if(ctrlDown && underlineStart != -1 && underlineEnd != -1) {
 					String word = getText().substring(underlineStart, underlineEnd);
 					if(main != null) {
@@ -113,6 +127,13 @@ public class JTextAreaGroup extends JTextArea {
 								}
 								varStart++;
 								beforeDot = fullText.substring(varStart, varEnd).trim();
+							}
+							if(beforeDot.isEmpty() || beforeDot.equals("this") || beforeDot.equals("super") || beforeDot.equals(getCurrentClassName(fullText))) {
+								int methodPosition = findMethodPositionInCurrentClass(word);
+								if(methodPosition >= 0) {
+									main.scrollToCaretPosition(JTextAreaGroup.this, methodPosition);
+									return;
+								}
 							}
 							if(!beforeDot.isEmpty()) {
 								main.openMethodInNewTab(word, beforeDot, fullText);
@@ -409,6 +430,42 @@ public class JTextAreaGroup extends JTextArea {
 			if(kl instanceof CurlyBraceKeyListener) return (CurlyBraceKeyListener)kl;
 		}
 		return null;
+	}
+
+	private String getCurrentClassName(String text) {
+		Matcher matcher = Pattern.compile("\\bclass\\s+([A-Za-z_][A-Za-z0-9_]*)").matcher(text);
+		if(matcher.find()) return matcher.group(1);
+		return "";
+	}
+
+	private int findMethodPositionInCurrentClass(String methodName) {
+		try {
+			LinkedHashMap<String,LinkedHashMap<String,Integer>> classesAndMethods = new GetClassMethods(this).getMethods();
+			for(LinkedHashMap<String,Integer> methods : classesAndMethods.values()) {
+				for(String method : methods.keySet()) {
+					String parsedName = method;
+					int paren = parsedName.indexOf('(');
+					if(paren > 0) parsedName = parsedName.substring(0, paren).trim();
+					if(parsedName.equals(methodName)) {
+						Integer bracePosition = methods.get(method);
+						if(bracePosition == null) continue;
+						int declarationPosition = findMethodNameBeforeBrace(getText(), methodName, bracePosition);
+						return declarationPosition >= 0 ? declarationPosition : bracePosition;
+					}
+				}
+			}
+		} catch(Exception ex) {}
+		return -1;
+	}
+
+	private int findMethodNameBeforeBrace(String text, String methodName, int bracePosition) {
+		Matcher matcher = Pattern.compile("\\b" + Pattern.quote(methodName) + "\\s*\\(").matcher(text);
+		int found = -1;
+		while(matcher.find()) {
+			if(matcher.start() > bracePosition) break;
+			found = matcher.start();
+		}
+		return found;
 	}
 
 	private int[] getWordBounds(int pos) {
