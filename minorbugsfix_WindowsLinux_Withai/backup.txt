@@ -12,10 +12,10 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [],
-    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\Main.java",
+    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\Main.java",
     "jars": [],
     "fileNames": [
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\Main.java"
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\Main.java"
     ],
     "caretposition": 0
   },
@@ -4517,9 +4517,9 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "Git",
-      "ChangeCommit",
-      "Main"
+      "ChangeCommit"
     ],
     "starterclass": "Main",
     "jars": [
@@ -4808,9 +4808,9 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "Git",
       "ChangeCommit",
-      "Main",
       "MigrationTabs"
     ],
     "starterclass": "",
@@ -4827,9 +4827,9 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "Git",
       "ChangeCommit",
-      "Main",
       "StoreSelectedFile",
       "MigrationTabs"
     ],
