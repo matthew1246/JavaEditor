@@ -137,9 +137,6 @@ public boolean isGitInstalled() {
 			if(directory == null || directory.equals("")) directory = System.getProperty("user.home");
 			root_directory = directory;
 			whichbranchopened = "";
-			if(gitbashdotexe != null && !gitbashdotexe.equals("")) {
-				openGitBashInDirectory(directory);
-			}
 		}
 		if(frame == null && (gitbashdotexe != null && !gitbashdotexe.equals(""))) {
 			setLayout();
@@ -170,9 +167,6 @@ public boolean isGitInstalled() {
      			if(directory == null || directory.equals("")) directory = System.getProperty("user.home");
      			root_directory = directory;
      			whichbranchopened = "";
-     			if(gitbashdotexe != null && !gitbashdotexe.equals("")) {
-     				openGitBashInDirectory(directory);
-     			}
      		}
      	}
       	public void ChangeEDT(String fileName) {
