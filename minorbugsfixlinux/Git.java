@@ -129,13 +129,32 @@ public boolean isGitInstalled() {
       	public String whichbranchopened="";
       	public void ChangeBackgroundThread(String fileName) {
      		if(isGitInstalled()) {
-     			if(isFileInsideGitRepository(fileName)) {
-     				isFileInsideGitRepository = true;
-     				isGitBashDotExeFoundByBackgroundThread=setWhereIsGitBashDotExeBackgroundThread();
+     			if(fileName == null || fileName.equals("") || !isFileInsideGitRepository(fileName)) {
+     				isFileInsideGitRepository = false;
+     				isGitBashDotExeFoundByBackgroundThread = setWhereIsGitBashDotExeBackgroundThread();
      				if(isGitBashDotExeFoundByBackgroundThread) {
+     					// fallback directory
+     					if(fileName != null && !fileName.equals("")) {
+     						directory = Platform.directoryOf(fileName);
+     					} else {
+     						directory = System.getProperty("user.dir");
+     					}
+     					root_directory = directory;
+     					whichbranchopened = "";
+     					// open git bash in fallback dir
+     					try {
+     						openGitBashInDirectory(directory);
+     					} catch(Exception ex) {
+     						ex.printStackTrace();
+     					}
+     				}
+     				return;
+     			}
+     			isFileInsideGitRepository = true;
+     			isGitBashDotExeFoundByBackgroundThread=setWhereIsGitBashDotExeBackgroundThread();
+     			if(isGitBashDotExeFoundByBackgroundThread) {
 	     				setDirectoryAndRootDirectory(fileName);
 	     				whichbranchopened=whichBranchOpened();
-     				}
      			}
      		}
      	}
@@ -485,6 +504,32 @@ public void setLayout() {
 	}
 	public void git(String command) {
 		git(command,root_directory);
+	}
+	public void openGitBashInDirectory(String directory) {
+		Thread thread = new Thread() {
+			public void run() {
+				try {
+					String os = System.getProperty("os.name").toLowerCase();
+					if(os.contains("win") && hasGitBashDotExe()) {
+						ProcessBuilder processBuilder = new ProcessBuilder(gitbashdotexe);
+						processBuilder.directory(new File(directory));
+						processBuilder.start();
+					}
+					else {
+						ProcessBuilder processbuilder=new ProcessBuilder(gitShell());
+						processbuilder.inheritIO();
+						processbuilder.redirectErrorStream(true);
+						if(directory != null)
+							processbuilder.directory(new File(directory));
+						processbuilder.start();
+					}
+				} catch(IOException ex) {
+					ex.printStackTrace();
+					showGitWindowError("Couldn't open a bash window: "+ex.getMessage());
+				}
+			}
+		};
+		thread.start();
 	}
 	public void git(String command,String directory) {
 		Thread thread = new Thread() {
