@@ -175,7 +175,7 @@ public class MatthewLayout implements LayoutManager2 {
 		Insets insets = container.getInsets();
 		int padL = insets.left + padding.left;
 		int padR = insets.right + padding.right;
-		int padT = insets.top + padding.top + getWindowTopInset(container);
+		int padT = insets.top + padding.top;
 		int padB = insets.bottom + padding.bottom;
 		int columns = getHighestXSumFraction();
 		int rows = getHighestYSumFraction();
@@ -186,6 +186,7 @@ public class MatthewLayout implements LayoutManager2 {
 		if(!isFill) {
 			return new Dimension(padL+padR+columns*minimumWidth,padT+padB+rows*minimumHeight);
 		}
+		
 		/*
 		** The size that is asked for here is the size at which the fractions resolve
 		** to exactly the preferred sizes of the children. The unit sizes are kept as
@@ -248,7 +249,7 @@ public class MatthewLayout implements LayoutManager2 {
 		}
 		if(!isFill) {
 			Insets insets = container.getInsets();
-			int padT = insets.top + padding.top + getWindowTopInset(container);
+			int padT = insets.top + padding.top;
 			for(int i = 0; i < components.size(); i++) {
 				int containerWidth = container.getWidth();
 				Component component = components.get(i);
@@ -288,7 +289,7 @@ public class MatthewLayout implements LayoutManager2 {
 			Insets insets = container.getInsets();
 			int padL = insets.left + padding.left;
 			int padR = insets.right + padding.right;
-			int padT = insets.top + padding.top + getWindowTopInset(container);
+			int padT = insets.top + padding.top;
 			int padB = insets.bottom + padding.bottom;
 			int gaps = Math.max(0,maxRow-1)*vGap;
 			int availableWidth = Math.max(0,container.getWidth()-padL-padR);
@@ -347,7 +348,13 @@ public class MatthewLayout implements LayoutManager2 {
 				int bottom = rowBottom(ySum+xywidthheight.height, padT, availableHeight, highestYSumFraction, vGap);
 				if (right < left) right = left;
 				if (bottom < top) bottom = top;
-				component.setBounds(left, top, right-left, bottom-top);
+				int width = right-left;
+				int height = bottom-top;
+				component.setPreferredSize(new Dimension(width,height));
+				component.setMinimumSize(new Dimension(width,height));
+				component.setMaximumSize(new Dimension(width,height));
+				component.setBounds(left, top, width, height);
+				
 				showBorderIfNeeded(component);
 			}
 		}
@@ -501,4 +508,4 @@ public class MatthewLayout implements LayoutManager2 {
 		}
 		return x;
 	}
-}
+}
