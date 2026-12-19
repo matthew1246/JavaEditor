@@ -26,7 +26,7 @@ public class AI {
 		frame.setSize(200,100);
 		frame.setLocation(980,675);
 		JPanel panel = new JPanel();
-		runAI = new JButton("Launch AI");
+		runAI = new JButton("Launch ai");
 		panel.add(runAI);
 		frame.add(panel);
 		frame.setVisible(true);
