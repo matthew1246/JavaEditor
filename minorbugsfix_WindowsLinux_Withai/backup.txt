@@ -12,16 +12,11 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [],
-    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\ExtractHTML.java",
+    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\Git.java",
     "jars": [],
     "fileNames": [
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\Main.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\ExtractLinksDotHTML.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\ExtractLinksDotHTML.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\ExtractLinksDotHTML.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\ExtractLinksDotHTML.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\ExtractLinksDotHTML.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\ExtractHTML.java"
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\Git.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\Git.java"
     ],
     "caretposition": 0
   },
@@ -4287,8 +4282,8 @@
     "isLocked": true,
     "lockedStartupClass": "Main",
     "startupcombobox": [
-      "Main",
-      "Git"
+      "Git",
+      "Main"
     ],
     "starterclass": "",
     "jars": [
@@ -4298,7 +4293,7 @@
       "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\okio-1.6.0.jar"
     ],
     "fileNames": [],
-    "caretposition": 17074
+    "caretposition": 1924
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\FileListModifier.java": {
     "isLocked": false,
@@ -4440,16 +4435,16 @@
     "caretposition": 741
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\Git.java": {
-    "isLocked": false,
-    "lockedStartupClass": "",
+    "isLocked": true,
+    "lockedStartupClass": "Main",
     "startupcombobox": [
-      "Main",
-      "Git"
+      "Git",
+      "Main"
     ],
     "starterclass": "",
     "jars": [],
     "fileNames": [],
-    "caretposition": 426
+    "caretposition": 2140
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\ChangeCommit.java": {
     "isLocked": false,
@@ -4523,9 +4518,9 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "Git",
-      "ChangeCommit",
-      "Main"
+      "ChangeCommit"
     ],
     "starterclass": "Main",
     "jars": [
@@ -5108,10 +5103,10 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "Git",
       "ChangeCommit",
       "MatthewLayout",
-      "Main",
       "StoreSelectedFile",
       "MigrationTabs",
       "ExtractLinksDotHTML"
