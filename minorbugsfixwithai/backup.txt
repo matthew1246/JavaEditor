@@ -12,10 +12,10 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [],
-    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\Main.java",
+    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\Git.java",
     "jars": [],
     "fileNames": [
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\Main.java"
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\Git.java"
     ],
     "caretposition": 0
   },
@@ -4452,10 +4452,9 @@
     "caretposition": 0
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\Git.java": {
-    "isLocked": false,
-    "lockedStartupClass": "",
+    "isLocked": true,
+    "lockedStartupClass": "Main",
     "startupcombobox": [
-      "Main",
       "Control_F",
       "PowershellNoPackage",
       "PowershellMoreThanOnePackage",
@@ -4470,12 +4469,13 @@
       "AllVersionsJarMoreThanOnePackageExcludePackages",
       "AllVersionsJarMoreThanOnePackage",
       "AllVersionsJarNoPackage",
+      "Main",
       "AllVersionsJarOnePackage"
     ],
     "starterclass": "",
     "jars": [],
     "fileNames": [],
-    "caretposition": 9659
+    "caretposition": 2148
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\ChangeCommit.java": {
     "isLocked": false,

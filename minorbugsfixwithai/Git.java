@@ -61,14 +61,17 @@ public class Git {
 		JOptionPane.showMessageDialog(null,"Can't show Git features for Matthew Java Editor.");
 		return false;		
 	}
-public boolean setWhereIsGitBashDotExeBackgroundThread() {
+	public boolean setWhereIsGitBashDotExeBackgroundThread() {
 		if(Platform.isWindows()) {
-			String bash = findWindowsBash();
+			// String bash = findWindowsBash();
+			return setWhereIsGitBashDotExe("");
+			/*
 			if(new File(bash).exists()) {
 				gitbashdotexe = bash;
 				return true;
 			}
 			return false;
+			*/
 		}
 		else {
 			CommandLine commandline = new CommandLine();
@@ -396,8 +399,10 @@ public void setLayout() {
 						openbranch.addActionListener( (ev2) -> {
 							String selectedbranch = (String)combobox.getSelectedItem();
 							
+							// git("git switch "+selectedbranch,root_directory);
 							gitWaitUntilFinish("git switch "+selectedbranch,root_directory);
 							selectbranch.dispose();
+							getBranchAndSetTitle();
 						});
 						selectpanel.add(openbranch);
 	
