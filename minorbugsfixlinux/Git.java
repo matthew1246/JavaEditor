@@ -63,12 +63,14 @@ public class Git {
 	}
 	public boolean setWhereIsGitBashDotExeBackgroundThread() {
 		if(Platform.isWindows()) {
-			String bash = findWindowsBash();
+			/* String bash = findWindowsBash();
 			if(new File(bash).exists()) {
 				gitbashdotexe = bash;
 				return true;
 			}
 			return false;
+			*/
+			return setWhereIsGitBashDotExe("");
 		} else {
 			if(Platform.commandExists("bash") && Platform.commandExists("git")) {
 				gitbashdotexe = Platform.shellName();
