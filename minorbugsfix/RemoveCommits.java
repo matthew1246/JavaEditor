@@ -10,7 +10,7 @@ public class RemoveCommits {
 	protected JButton removecommits;
 	public void setLayout() {
 		JFrame frame=new JFrame();
-		frame.setSize(150,70);
+		frame.setSize(170,70);
 		JPanel panel=new JPanel();
 		panel.setLayout(new MatthewLayout());
 		
@@ -21,7 +21,7 @@ public class RemoveCommits {
 		panel.add(howmanycommits,new XYWidthHeight(0,0,1,1));
 		
 		removecommits=new JButton("Remove");
-		panel.add(removecommits,new XYWidthHeight(1,0,5,1));
+		panel.add(removecommits,new XYWidthHeight(1,0,3,1));
 		
 		frame.add(panel);
 		frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
