@@ -16,6 +16,7 @@ public class RemoveCommits {
 		panel.setLayout(new MatthewLayout());
 		
 		JLabel label=new JLabel("Select how many commits you want to remove?");
+		label.setHorizontalAlignment(JLabel.CENTER);
 		panel.add(label,new XYWidthHeight(0,0,4,1));
 		
 		JComboBox<Integer> howmanycommits=new JComboBox<>();
