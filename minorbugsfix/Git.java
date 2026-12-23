@@ -215,6 +215,9 @@ public class Git {
 		frame.setVisible(true);
 	}
 	public void setListeners() {
+		removecommits.addActionListener((ev) -> {
+			RemoveCommits removecommit=new RemoveCommits();
+		});
 		change_commit.addActionListener((ev) -> {
 			
 if(!isMainSet()) {
