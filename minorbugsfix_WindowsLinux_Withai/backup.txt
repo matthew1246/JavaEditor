@@ -12,11 +12,10 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [],
-    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\Git.java",
+    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Git.java",
     "jars": [],
     "fileNames": [
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\Git.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\Git.java"
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Git.java"
     ],
     "caretposition": 0
   },
@@ -31,7 +30,7 @@
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Git.java": {
     "isLocked": true,
-    "lockedStartupClass": "MainDotJars",
+    "lockedStartupClass": "Main",
     "startupcombobox": [
       "Git",
       "GuaranteedLayout",
@@ -41,18 +40,18 @@
     "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Git.java",
     "jars": [],
     "fileNames": [],
-    "caretposition": 16093
+    "caretposition": 7395
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Main.java": {
     "isLocked": true,
     "lockedStartupClass": "MainDotJars",
     "startupcombobox": [
+      "Main",
+      "MainDotJars",
       "StarterJComboBox",
       "MatthewLayout",
       "Preferences",
-      "Main",
-      "StoreSelectedFile",
-      "MainDotJars"
+      "StoreSelectedFile"
     ],
     "starterclass": "Main",
     "jars": [
@@ -191,11 +190,11 @@
     "isLocked": true,
     "lockedStartupClass": "MainDotJars",
     "startupcombobox": [
+      "Main",
+      "MainDotJars",
       "StarterJComboBox",
       "Preferences",
-      "Main",
-      "StoreSelectedFile",
-      "MainDotJars"
+      "StoreSelectedFile"
     ],
     "starterclass": "StoreSelectedFile",
     "jars": [
@@ -318,8 +317,8 @@
     "lockedStartupClass": "MainDotJars",
     "startupcombobox": [
       "Main",
-      "Compile",
-      "MainDotJars"
+      "MainDotJars",
+      "Compile"
     ],
     "starterclass": "",
     "jars": [
@@ -334,8 +333,8 @@
     "lockedStartupClass": "MainDotJars",
     "startupcombobox": [
       "Main",
-      "AllVersionsJar",
-      "MainDotJars"
+      "MainDotJars",
+      "AllVersionsJar"
     ],
     "starterclass": "",
     "jars": [
@@ -1890,9 +1889,9 @@
     "lockedStartupClass": "MainDotJars",
     "startupcombobox": [
       "Main",
+      "MainDotJars",
       "GuaranteedLayout",
-      "MatthewLayout",
-      "MainDotJars"
+      "MatthewLayout"
     ],
     "starterclass": "",
     "jars": [
@@ -3119,6 +3118,7 @@
     "lockedStartupClass": "MainDotJars",
     "startupcombobox": [
       "Main",
+      "MainDotJars",
       "Maven",
       "XYWidthHeight",
       "XYWidthHeightGridBagConstraints",
@@ -3128,7 +3128,6 @@
       "Compile",
       "SteveJobsNot",
       "TabFileNameAndContent",
-      "MainDotJars",
       "JTextAreaGroup",
       "StarterJComboBox",
       "AllFiles",
@@ -3291,6 +3290,7 @@
     "lockedStartupClass": "MainDotJars",
     "startupcombobox": [
       "Main",
+      "MainDotJars",
       "Maven",
       "XYWidthHeight",
       "XYWidthHeightGridBagConstraints",
@@ -3300,7 +3300,6 @@
       "Compile",
       "SteveJobsNot",
       "TabFileNameAndContent",
-      "MainDotJars",
       "JTextAreaGroup",
       "StarterJComboBox",
       "AllFiles",
@@ -4186,6 +4185,7 @@
     "lockedStartupClass": "MainDotJars",
     "startupcombobox": [
       "Main",
+      "MainDotJars",
       "Maven",
       "XYWidthHeight",
       "XYWidthHeightGridBagConstraints",
@@ -4195,7 +4195,6 @@
       "Compile",
       "SteveJobsNot",
       "TabFileNameAndContent",
-      "MainDotJars",
       "JTextAreaGroup",
       "StarterJComboBox",
       "AllFiles",
@@ -4451,6 +4450,7 @@
     "lockedStartupClass": "",
     "startupcombobox": [
       "Main",
+      "MainDotJars",
       "Maven",
       "XYWidthHeight",
       "XYWidthHeightGridBagConstraints",
@@ -4460,7 +4460,6 @@
       "Compile",
       "SteveJobsNot",
       "TabFileNameAndContent",
-      "MainDotJars",
       "JTextAreaGroup",
       "StarterJComboBox",
       "AllFiles",
@@ -4749,6 +4748,8 @@
     "isLocked": true,
     "lockedStartupClass": "MainDotJars",
     "startupcombobox": [
+      "Main",
+      "MainDotJars",
       "Maven",
       "XYWidthHeight",
       "XYWidthHeightGridBagConstraints",
@@ -4758,7 +4759,6 @@
       "Compile",
       "SteveJobsNot",
       "TabFileNameAndContent",
-      "MainDotJars",
       "JTextAreaGroup",
       "StarterJComboBox",
       "AllFiles",
@@ -4792,7 +4792,6 @@
       "Links",
       "MatthewLayout",
       "LinkedHashMapInterface",
-      "Main",
       "NewtonFirsty"
     ],
     "starterclass": "",
@@ -5217,6 +5216,8 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
+      "MainDotJars",
       "Maven",
       "XYWidthHeight",
       "XYWidthHeightGridBagConstraints",
@@ -5226,7 +5227,6 @@
       "Compile",
       "SteveJobsNot",
       "TabFileNameAndContent",
-      "MainDotJars",
       "ExtractLinksDotHTML",
       "JTextAreaGroup",
       "StarterJComboBox",
@@ -5261,7 +5261,6 @@
       "Links",
       "MatthewLayout",
       "LinkedHashMapInterface",
-      "Main",
       "NewtonFirsty"
     ],
     "starterclass": "",
