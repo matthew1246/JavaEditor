@@ -45,10 +45,10 @@ public class RemoveCommits {
 	public void setListeners() {
 		removecommits.addActionListener((ev) -> {
 			int remove=(Integer)howmanycommits.getSelectedItem();
-			git.git("git reset --hard HEAD~"+remove+";",git.root_directory);
+			git.git("git reset --hard HEAD~"+remove,git.root_directory);
 		});
 		synchronisebutton.addActionListener( (ev) -> {
-			git.git("git push --force-with-lease origin HEAD;",git.root_directory);
+			git.git("git push --force-with-lease origin HEAD",git.root_directory);
 		});
 	}
 }
