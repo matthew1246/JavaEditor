@@ -41,7 +41,7 @@
     "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Git.java",
     "jars": [],
     "fileNames": [],
-    "caretposition": 7395
+    "caretposition": 6203
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Main.java": {
     "isLocked": true,
@@ -5366,6 +5366,6 @@
     "starterclass": "",
     "jars": [],
     "fileNames": [],
-    "caretposition": 848
+    "caretposition": 1052
   }
 }

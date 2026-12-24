@@ -216,7 +216,7 @@ public class Git {
 	}
 	public void setListeners() {
 		removecommits.addActionListener((ev) -> {
-			RemoveCommits removecommit=new RemoveCommits();
+			RemoveCommits removecommit=new RemoveCommits(this);
 		});
 		change_commit.addActionListener((ev) -> {
 			
