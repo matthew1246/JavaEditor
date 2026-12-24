@@ -12,11 +12,14 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [],
-    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Main.java",
+    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\Git.java",
     "jars": [],
     "fileNames": [
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Main.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\RemoveCommits.java"
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Git.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\RemoveCommits.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\Git.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\RemoveCommits.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\Main.java"
     ],
     "caretposition": 0
   },
@@ -33,9 +36,9 @@
     "isLocked": true,
     "lockedStartupClass": "Main",
     "startupcombobox": [
-      "Main",
       "Git",
       "GuaranteedLayout",
+      "Main",
       "MainDotJars"
     ],
     "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Git.java",
@@ -1217,6 +1220,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "Links"
     ],
     "starterclass": "Links",
@@ -1228,6 +1232,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "ExtractJUnit"
     ],
     "starterclass": "",
@@ -1239,6 +1244,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "Muck"
     ],
     "starterclass": "",
@@ -1250,6 +1256,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "CompileErrors"
     ],
     "starterclass": "",
@@ -1273,6 +1280,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "StoreSelectedFile"
     ],
     "starterclass": "",
@@ -1354,6 +1362,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "NoDuplicate"
     ],
     "starterclass": "",
@@ -1370,6 +1379,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "VariableSuggestionBoxSelected"
     ],
     "starterclass": "",
@@ -1403,8 +1413,8 @@
     "isLocked": true,
     "lockedStartupClass": "Main",
     "startupcombobox": [
-      "Powershell",
-      "Main"
+      "Main",
+      "Powershell"
     ],
     "starterclass": "",
     "jars": [
@@ -1420,6 +1430,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "SuggestionBoxSelected"
     ],
     "starterclass": "",
@@ -1453,6 +1464,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "XML"
     ],
     "starterclass": "",
@@ -1495,6 +1507,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "ThreeComboboxes"
     ],
     "starterclass": "",
@@ -1511,6 +1524,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "StarterJComboBox"
     ],
     "starterclass": "",
@@ -1527,6 +1541,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "AllClassesInFile"
     ],
     "starterclass": "",
@@ -1543,6 +1558,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "Preferences"
     ],
     "starterclass": "",
@@ -1680,6 +1696,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "FileListModifier"
     ],
     "starterclass": "",
@@ -1767,8 +1784,8 @@
     "isLocked": true,
     "lockedStartupClass": "Main",
     "startupcombobox": [
-      "Compile",
-      "Main"
+      "Main",
+      "Compile"
     ],
     "starterclass": "",
     "jars": [
@@ -1863,6 +1880,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "MatthewLayout"
     ],
     "starterclass": "",
@@ -1991,10 +2009,11 @@
     "caretposition": 2949
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\Git.java": {
-    "isLocked": false,
-    "lockedStartupClass": "",
+    "isLocked": true,
+    "lockedStartupClass": "Main",
     "startupcombobox": [
-      "Git"
+      "Git",
+      "Main"
     ],
     "starterclass": "",
     "jars": [
@@ -2004,7 +2023,7 @@
       "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\okhttp-3.0.0-RC1.jar"
     ],
     "fileNames": [],
-    "caretposition": 7681
+    "caretposition": 7748
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\StarterJComboBox.java": {
     "isLocked": false,
@@ -2044,6 +2063,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "SeeAllGitChanges"
     ],
     "starterclass": "",
@@ -2354,7 +2374,9 @@
   "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\ComponentGridBagConstraints.java": {
     "isLocked": false,
     "lockedStartupClass": "",
-    "startupcombobox": [],
+    "startupcombobox": [
+      "Main"
+    ],
     "starterclass": "",
     "jars": [],
     "fileNames": [],
@@ -2381,6 +2403,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "NoFileOpen"
     ],
     "starterclass": "",
@@ -3319,6 +3342,7 @@
     "isLocked": true,
     "lockedStartupClass": "Main",
     "startupcombobox": [
+      "Main",
       "Maven",
       "Powershell",
       "AllClassesInFile",
@@ -3343,8 +3367,7 @@
       "Git",
       "XML",
       "Links",
-      "MatthewLayout",
-      "Main"
+      "MatthewLayout"
     ],
     "starterclass": "",
     "jars": [
@@ -3545,6 +3568,7 @@
     "isLocked": true,
     "lockedStartupClass": "Main",
     "startupcombobox": [
+      "Main",
       "Maven",
       "Powershell",
       "AllClassesInFile",
@@ -3570,8 +3594,7 @@
       "Git",
       "XML",
       "Links",
-      "MatthewLayout",
-      "Main"
+      "MatthewLayout"
     ],
     "starterclass": "",
     "jars": [
@@ -3763,6 +3786,7 @@
     "isLocked": true,
     "lockedStartupClass": "Main",
     "startupcombobox": [
+      "Main",
       "Maven",
       "Powershell",
       "AllClassesInFile",
@@ -3788,8 +3812,7 @@
       "Git",
       "XML",
       "Links",
-      "MatthewLayout",
-      "Main"
+      "MatthewLayout"
     ],
     "starterclass": "",
     "jars": [
@@ -3805,6 +3828,7 @@
     "isLocked": true,
     "lockedStartupClass": "Main",
     "startupcombobox": [
+      "Main",
       "Maven",
       "Powershell",
       "AllClassesInFile",
@@ -3830,8 +3854,7 @@
       "Git",
       "XML",
       "Links",
-      "MatthewLayout",
-      "Main"
+      "MatthewLayout"
     ],
     "starterclass": "",
     "jars": [
@@ -4606,7 +4629,6 @@
     "isLocked": true,
     "lockedStartupClass": "Main",
     "startupcombobox": [
-      "Main",
       "Maven",
       "XYWidthHeight",
       "XYWidthHeightGridBagConstraints",
@@ -4649,6 +4671,7 @@
       "Links",
       "MatthewLayout",
       "LinkedHashMapInterface",
+      "Main",
       "NewtonFirsty"
     ],
     "starterclass": "",
@@ -4659,6 +4682,49 @@
       "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\okio-1.6.0.jar"
     ],
     "fileNames": [],
-    "caretposition": 1585
+    "caretposition": 1619
+  },
+  "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\RemoveCommits.java": {
+    "isLocked": false,
+    "lockedStartupClass": "",
+    "startupcombobox": [
+      "Main",
+      "Maven",
+      "Powershell",
+      "AllClassesInFile",
+      "FileListModifier",
+      "Compile",
+      "MainDotJars",
+      "StarterJComboBox",
+      "Muck",
+      "SeeAllGitChanges",
+      "Preferences",
+      "RemoveCommits",
+      "MSDOS",
+      "Control_F",
+      "ThreeComboboxes",
+      "VariableSuggestionBoxSelected",
+      "SuggestionBoxSelected",
+      "NoFileOpen",
+      "CompileErrors",
+      "StoreSelectedFile",
+      "AllVersionsJar",
+      "NoDuplicate",
+      "CommandLine",
+      "ExtractJUnit",
+      "Git",
+      "XML",
+      "Links",
+      "MatthewLayout"
+    ],
+    "starterclass": "",
+    "jars": [
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\gson-2.10.1.jar",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\okio-1.6.0.jar",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Muck.jar",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\okhttp-3.0.0-RC1.jar"
+    ],
+    "fileNames": [],
+    "caretposition": 1619
   }
 }
