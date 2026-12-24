@@ -12,14 +12,14 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [],
-    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\makeexeforjavafx\\Git.java",
+    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\Git.java",
     "jars": [],
     "fileNames": [
       "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Git.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\makeexeforjavafx\\Git.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\RemoveCommits.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\Git.java",
       "C:\\Users\\Owner\\Documents\\javaeditor\\makeexeforjavafx\\RemoveCommits.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\makeexeforjavafx\\Main.java"
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\RemoveCommits.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\Main.java"
     ],
     "caretposition": 0
   },
@@ -1583,8 +1583,8 @@
     "caretposition": 0
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\makeexeforjavafx\\Main.java": {
-    "isLocked": false,
-    "lockedStartupClass": "",
+    "isLocked": true,
+    "lockedStartupClass": "Main",
     "startupcombobox": [
       "Main"
     ],
@@ -1815,8 +1815,8 @@
     "isLocked": true,
     "lockedStartupClass": "Main",
     "startupcombobox": [
-      "Git",
-      "Main"
+      "Main",
+      "Git"
     ],
     "starterclass": "",
     "jars": [
@@ -4740,24 +4740,24 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
-      "Main",
       "Control_F",
-      "Git",
-      "CompileErrors",
-      "MatthewLayout",
       "Maven",
-      "Powershell",
-      "NoFileOpen",
-      "PowershellMoreThanOnePackageExcludePackages",
       "PowershellNoPackage",
-      "PowershellOnePackage",
       "PowershellMoreThanOnePackage",
-      "MainDotJars",
+      "Powershell",
+      "PowershellOnePackage",
+      "NoFileOpen",
+      "CompileErrors",
       "AllVersionsJar",
-      "AllVersionsJarOnePackage",
+      "MainDotJars",
+      "Git",
       "AllVersionsJarMoreThanOnePackageExcludePackages",
       "AllVersionsJarNoPackage",
       "AllVersionsJarMoreThanOnePackage",
+      "PowershellMoreThanOnePackageExcludePackages",
+      "MatthewLayout",
+      "Main",
+      "AllVersionsJarOnePackage",
       "RemoveCommits"
     ],
     "starterclass": "",
@@ -4769,5 +4769,43 @@
     ],
     "fileNames": [],
     "caretposition": 1619
+  },
+  "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\Git.java": {
+    "isLocked": true,
+    "lockedStartupClass": "Main",
+    "startupcombobox": [
+      "Git",
+      "Main"
+    ],
+    "starterclass": "",
+    "jars": [],
+    "fileNames": [],
+    "caretposition": 11093
+  },
+  "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\RemoveCommits.java": {
+    "isLocked": false,
+    "lockedStartupClass": "",
+    "startupcombobox": [
+      "Main",
+      "Git",
+      "RemoveCommits"
+    ],
+    "starterclass": "",
+    "jars": [],
+    "fileNames": [],
+    "caretposition": 1619
+  },
+  "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\Main.java": {
+    "isLocked": false,
+    "lockedStartupClass": "",
+    "startupcombobox": [
+      "Main",
+      "Git",
+      "RemoveCommits"
+    ],
+    "starterclass": "",
+    "jars": [],
+    "fileNames": [],
+    "caretposition": 0
   }
 }

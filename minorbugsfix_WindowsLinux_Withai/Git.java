@@ -193,6 +193,7 @@ public boolean isGitInstalled() {
       		root_directory = displayoutput.OneLine(process);
       	}
       	
+            public JButton removecommits;
       	public JButton change_commit;
       	public JButton seeallchanges;
 	public JButton everythingbutthekitchensink;
@@ -227,8 +228,11 @@ public void setLayout() {
 		change_commit=new JButton("Change Commit");
 		panel.add(change_commit,new XYWidthHeight(7,0,4,1));
 		
+		removecommits=new JButton("\uD83D\uDDD1");
+		panel.add(removecommits,new XYWidthHeight(8,0,1,1));
+		
 		run = new JButton("run");
-		panel.add(run,new XYWidthHeight(0,1,19,1));
+		panel.add(run,new XYWidthHeight(0,1,20,1));
 		
 		/*
 		** The panel is put inside a holder instead of being added straight to
@@ -294,6 +298,9 @@ public void setLayout() {
 		}
 	}
 	public void setListeners() {
+		removecommits.addActionListener((ev) -> {
+			RemoveCommits removecommit=new RemoveCommits(this);
+		});
 		change_commit.addActionListener((ev) -> {
 			
 if(!isMainSet()) {
