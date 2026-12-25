@@ -914,12 +914,7 @@ public static String getClassName(String filename) {
 		comboboxpanel.add(comboboxsearchbutton,xywidthheight);
 		XYWidthHeight xywidthheight2=new XYWidthHeight(1,0,2,1);
 		JLabel starterLabel = new JLabel("Starter:");
-		/*starterLabel.setHorizontalAlignment(SwingConstants.RIGHT);
-		cbgbc.gridx = 1;
-		cbgbc.weightx = 0;
-		cbgbc.fill = GridBagConstraints.NONE;
-		comboboxpanel.add(starterLabel, cbgbc);
-		*/
+		starterLabel.setHorizontalAlignment(SwingConstants.RIGHT);
 		comboboxpanel.add(starterLabel,xywidthheight2);
 		
 		Font originalFont = textarea.getFont();
@@ -1374,22 +1369,6 @@ edit.add(functionLines);
 				
 		frame.setLocation(190,0);
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		/*
-		** "Starter:" normally sits directly after the magnifying glass button. Once the
-		** frame is resized comboboxpanel is given extra width and MatthewLayout gives
-		** that extra width to the label's column, which is then far wider than the
-		** text and leaves a grey gap before the next combo. Right align the label in
-		** that case so it stays against the combo on its right, and put it back to the
-		** left at the original frame width.
-		*/
-		final int initialframewidth = frame.getWidth();
-		frame.addComponentListener(new ComponentAdapter() {
-			@Override
-			public void componentResized(ComponentEvent ce) {
-				starterLabel.setHorizontalAlignment(frame.getWidth() > initialframewidth
-						? SwingConstants.RIGHT : SwingConstants.LEFT);
-			}
-		});
 		frame.setVisible(true);
 		textarea.requestFocus();
 		textarea.setTabSize(4);
