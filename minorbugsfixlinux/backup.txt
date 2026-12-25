@@ -104,7 +104,7 @@
     "starterclass": "",
     "jars": [],
     "fileNames": [],
-    "caretposition": 2142
+    "caretposition": 2484
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\Git.java": {
     "isLocked": false,

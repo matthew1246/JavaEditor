@@ -12,14 +12,13 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [],
-    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\Git.java",
+    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\Git.java",
     "jars": [],
     "fileNames": [
       "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Git.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\Git.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\makeexeforjavafx\\RemoveCommits.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\RemoveCommits.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\Main.java"
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\Git.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\RemoveCommits.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\RemoveCommits.java"
     ],
     "caretposition": 0
   },
@@ -4199,9 +4198,9 @@
     "isLocked": true,
     "lockedStartupClass": "Git",
     "startupcombobox": [
+      "Main",
       "CommandLine",
-      "Git",
-      "Main"
+      "Git"
     ],
     "starterclass": "Main",
     "jars": [
@@ -4241,7 +4240,7 @@
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\Git.java": {
     "isLocked": true,
-    "lockedStartupClass": "Git",
+    "lockedStartupClass": "Main",
     "startupcombobox": [
       "CommandLine",
       "Git",
@@ -4250,7 +4249,7 @@
     "starterclass": "",
     "jars": [],
     "fileNames": [],
-    "caretposition": 16255
+    "caretposition": 11297
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\DisplayOutput.java": {
     "isLocked": true,
@@ -4331,7 +4330,9 @@
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\AllVersionsJarMoreThanOnePackageExcludePackages.java": {
     "isLocked": false,
     "lockedStartupClass": "",
-    "startupcombobox": [],
+    "startupcombobox": [
+      "Main"
+    ],
     "starterclass": "",
     "jars": [],
     "fileNames": [],
@@ -4341,9 +4342,9 @@
     "isLocked": true,
     "lockedStartupClass": "Git",
     "startupcombobox": [
+      "Main",
       "CommandLine",
-      "Git",
-      "Main"
+      "Git"
     ],
     "starterclass": "",
     "jars": [
@@ -4359,9 +4360,9 @@
     "isLocked": true,
     "lockedStartupClass": "Git",
     "startupcombobox": [
+      "Main",
       "CommandLine",
-      "Git",
-      "Main"
+      "Git"
     ],
     "starterclass": "",
     "jars": [
@@ -4386,9 +4387,9 @@
     "isLocked": true,
     "lockedStartupClass": "Git",
     "startupcombobox": [
+      "Main",
       "CommandLine",
-      "Git",
-      "Main"
+      "Git"
     ],
     "starterclass": "",
     "jars": [
@@ -4434,7 +4435,9 @@
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\PowershellMoreThanOnePackage.java": {
     "isLocked": false,
     "lockedStartupClass": "",
-    "startupcombobox": [],
+    "startupcombobox": [
+      "Main"
+    ],
     "starterclass": "",
     "jars": [],
     "fileNames": [],
@@ -4462,9 +4465,9 @@
     "isLocked": true,
     "lockedStartupClass": "Git",
     "startupcombobox": [
+      "Main",
       "CommandLine",
-      "Git",
-      "Main"
+      "Git"
     ],
     "starterclass": "",
     "jars": [],
@@ -4475,7 +4478,6 @@
     "isLocked": true,
     "lockedStartupClass": "Main",
     "startupcombobox": [
-      "Main",
       "Maven",
       "XYWidthHeight",
       "XYWidthHeightGridBagConstraints",
@@ -4518,12 +4520,13 @@
       "Links",
       "MatthewLayout",
       "LinkedHashMapInterface",
+      "Main",
       "NewtonFirsty"
     ],
     "starterclass": "",
     "jars": [],
     "fileNames": [],
-    "caretposition": 3010
+    "caretposition": 3268
   },
   "C:\\slowingdownnetwork\\Main.java": {
     "isLocked": false,
@@ -4805,6 +4808,39 @@
     ],
     "starterclass": "",
     "jars": [],
+    "fileNames": [],
+    "caretposition": 0
+  },
+  "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\RemoveCommits.java": {
+    "isLocked": false,
+    "lockedStartupClass": "",
+    "startupcombobox": [
+      "Main",
+      "CommandLine",
+      "Git",
+      "RemoveCommits"
+    ],
+    "starterclass": "",
+    "jars": [
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\gson-2.10.1.jar",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\Muck.jar",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\okhttp-3.0.0-RC1.jar",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\okio-1.6.0.jar"
+    ],
+    "fileNames": [],
+    "caretposition": 1619
+  },
+  "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\ChangeCommits.java": {
+    "isLocked": false,
+    "lockedStartupClass": "",
+    "startupcombobox": [],
+    "starterclass": "",
+    "jars": [
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\gson-2.10.1.jar",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Muck.jar",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\okhttp-3.0.0-RC1.jar",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\okio-1.6.0.jar"
+    ],
     "fileNames": [],
     "caretposition": 0
   }
