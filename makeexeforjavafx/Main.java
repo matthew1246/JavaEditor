@@ -285,6 +285,7 @@ System.getProperty("user.home")+File.separator+"load_program.ser";
 	
 	*/
 	public Main() {
+	maven.setMain(this);	
 		msdos = new MSDOS(this);
 		threecomboboxes = new ThreeComboboxes(this);
 		expandable = new Expandable(this);	
@@ -388,6 +389,7 @@ System.getProperty("user.home")+File.separator+"load_program.ser";
 	** If have default content for window
 	*/
 	public Main(OpenDefaultContent odc) {
+		maven.setMain(this);		
 		git.setMain(this);
 		
 		msdos = new MSDOS(this);

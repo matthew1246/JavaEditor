@@ -301,7 +301,8 @@ public class Main {
 	
 	*/
 	public Main() {
-	msdos = new MSDOS(this);
+	maven.setMain(this);	
+		msdos = new MSDOS(this);
 		threecomboboxes = new ThreeComboboxes(this);
 		expandable = new Expandable(this);	
 		fileName = "";
@@ -401,6 +402,7 @@ public class Main {
 	*/
 	public Main(OpenDefaultContent odc) 
 	{
+		maven.setMain(this);		
 		git.setMain(this);
 		msdos = new MSDOS(this);
 		fileName = odc.getFileName();

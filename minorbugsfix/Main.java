@@ -289,7 +289,8 @@ System.getProperty("user.home")+File.separator+"load_program.ser";
 	
 	*/
 	public Main() {
-	msdos = new MSDOS(this);
+	maven.setMain(this);	
+		msdos = new MSDOS(this);
 		threecomboboxes = new ThreeComboboxes(this);
 		expandable = new Expandable(this);	
 		fileName = "";
@@ -389,6 +390,7 @@ System.getProperty("user.home")+File.separator+"load_program.ser";
 	*/
 	public Main(OpenDefaultContent odc) 
 	{
+		maven.setMain(this);		
 		git.setMain(this);
 		msdos = new MSDOS(this);
 		fileName = odc.getFileName();

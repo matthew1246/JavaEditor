@@ -28,6 +28,10 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonArray;
 public class Maven {
+	public Main main;
+	public void setMain(Main _main) {
+		main=_main;
+	}
 	public String fileName;
 	public void Change(String fileName) {
 		if(fileName != null && !fileName.equals("")) {
@@ -245,7 +249,7 @@ public class Maven {
 			CommandLine commandline = new CommandLine();
 			commandline.runWithMSDOS(cmd,Main.getDirectory(getPOMXMLs()));
 		});
-		makeEXE.addActionListener(ev -> {
+		makeEXE.addActionListener(ev -> {		
 			updatecode();
 			File javahome=new File(System.getProperty("java.home"));
 			File base=new File(javahome.getParent());
@@ -764,7 +768,7 @@ mvn exec:exec@xdelta
 	    	}
     	}
 	public String getPOMXMLs() {
-		File dir = new File(Main.getDirectory(fileName));
+		File dir = new File(Main.getDirectory(main.fileName));
 		File[] folders = dir.listFiles(File::isDirectory);
 		if (folders != null) {
 	    		for (File f : folders) {
