@@ -12,13 +12,13 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [],
-    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\Git.java",
+    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\Git.java",
     "jars": [],
     "fileNames": [
       "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Git.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\Git.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\Git.java",
       "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\RemoveCommits.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\RemoveCommits.java"
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\RemoveCommits.java"
     ],
     "caretposition": 0
   },
@@ -2881,8 +2881,8 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
-      "AllVersionsJarMoreThanOnePackageExcludePackages",
-      "Main"
+      "Main",
+      "AllVersionsJarMoreThanOnePackageExcludePackages"
     ],
     "starterclass": "",
     "jars": [
@@ -4004,6 +4004,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "Control_F",
       "PowershellNoPackage",
       "PowershellMoreThanOnePackage",
@@ -4011,7 +4012,6 @@
       "Powershell",
       "PowershellOnePackage",
       "NoFileOpen",
-      "Main",
       "AllVersionsJar",
       "AllVersionsJarOnePackage"
     ],
@@ -4029,6 +4029,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "Control_F",
       "PowershellNoPackage",
       "PowershellMoreThanOnePackage",
@@ -4037,7 +4038,6 @@
       "Powershell",
       "PowershellOnePackage",
       "NoFileOpen",
-      "Main",
       "AllVersionsJar",
       "AllVersionsJarOnePackage"
     ],
@@ -4055,6 +4055,7 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
+      "Main",
       "Control_F",
       "PowershellNoPackage",
       "PowershellMoreThanOnePackage",
@@ -4064,7 +4065,6 @@
       "Powershell",
       "PowershellOnePackage",
       "NoFileOpen",
-      "Main",
       "AllVersionsJar",
       "AllVersionsJarOnePackage"
     ],
@@ -4812,12 +4812,12 @@
     "caretposition": 0
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\RemoveCommits.java": {
-    "isLocked": false,
-    "lockedStartupClass": "",
+    "isLocked": true,
+    "lockedStartupClass": "Main",
     "startupcombobox": [
-      "Main",
       "CommandLine",
       "Git",
+      "Main",
       "RemoveCommits"
     ],
     "starterclass": "",
@@ -4843,5 +4843,57 @@
     ],
     "fileNames": [],
     "caretposition": 0
+  },
+  "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\Git.java": {
+    "isLocked": true,
+    "lockedStartupClass": "Main",
+    "startupcombobox": [
+      "Control_F",
+      "PowershellNoPackage",
+      "PowershellMoreThanOnePackage",
+      "Powershell",
+      "PowershellOnePackage",
+      "NoFileOpen",
+      "AllVersionsJar",
+      "AllVersionsJarMoreThanOnePackageExcludePackages",
+      "AllVersionsJarMoreThanOnePackage",
+      "AllVersionsJarNoPackage",
+      "Git",
+      "Main",
+      "AllVersionsJarOnePackage"
+    ],
+    "starterclass": "",
+    "jars": [],
+    "fileNames": [],
+    "caretposition": 8715
+  },
+  "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\RemoveCommits.java": {
+    "isLocked": false,
+    "lockedStartupClass": "",
+    "startupcombobox": [
+      "Main",
+      "Powershell",
+      "NoFileOpen",
+      "AllVersionsJar",
+      "Control_F",
+      "AllVersionsJarMoreThanOnePackageExcludePackages",
+      "PowershellMoreThanOnePackage",
+      "PowershellNoPackage",
+      "PowershellOnePackage",
+      "AllVersionsJarOnePackage",
+      "AllVersionsJarMoreThanOnePackage",
+      "AllVersionsJarNoPackage",
+      "Git",
+      "RemoveCommits"
+    ],
+    "starterclass": "",
+    "jars": [
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\gson-2.10.1.jar",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\Muck.jar",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\okhttp-3.0.0-RC1.jar",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\okio-1.6.0.jar"
+    ],
+    "fileNames": [],
+    "caretposition": 1619
   }
 }

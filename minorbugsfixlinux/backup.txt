@@ -3,11 +3,12 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [],
-    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\Git.java",
+    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\Git.java",
     "jars": [],
     "fileNames": [
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Git.java",
       "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\Git.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\Git.java"
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\RemoveCommits.java"
     ],
     "caretposition": 0
   },
