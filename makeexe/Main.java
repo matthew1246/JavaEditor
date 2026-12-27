@@ -289,6 +289,7 @@ public class Main {
 	public Main() {
 		maven.setMain(this);	
 		msdos = new MSDOS(this);
+		
 		threecomboboxes = new ThreeComboboxes(this);
 		expandable = new Expandable(this);	
 		fileName = "";
