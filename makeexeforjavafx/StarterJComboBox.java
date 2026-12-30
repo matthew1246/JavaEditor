@@ -16,6 +16,7 @@ public class StarterJComboBox {
 	public void BackgroundThread(String fileName) {
 		this.fileName = fileName;
 		if(!fileName.equals("")) {
+			displays.clear();
 			StoreSelectedFile storeselectedfile = new StoreSelectedFile();
 			starterclasses=storeselectedfile.getStartupComboBox(fileName);
 			for(String starterclass2:starterclasses) {			
@@ -27,6 +28,20 @@ public class StarterJComboBox {
 					}
 				}
 				displays.add(display);
+			}
+			String opened = (main.fileName != null && !main.fileName.equals("")) ? main.fileName : fileName;
+			String directory = Main.getDirectory(opened);
+			List<String> recents = new Recents().get();
+			for(String recent:recents) {
+				if(recent != null && Main.getDirectory(recent).equals(directory)) {
+					String onlyfilename = main.getFileName(recent);
+					if(onlyfilename.endsWith(".java")) {
+						onlyfilename = onlyfilename.substring(0,onlyfilename.length()-".java".length());
+					}
+					if(!displays.contains(onlyfilename)) {
+						displays.add(onlyfilename);
+					}
+				}
 			}
 			starterclass = storeselectedfile.getStarterClass(fileName);
 			if(starterclass.equals(""))
@@ -59,8 +74,11 @@ public class StarterJComboBox {
 				main.startupcombobox.setSelectedItem(starterclass);
 				main.lock.setSelected(false);
 			}
+			StoreSelectedFile storeselectedfile = new StoreSelectedFile();
+			storeselectedfile.setStartupComboBox(fileName,getItems());
 		}
-	}				
+	}		
+			
 	public StarterJComboBox(String fileName,Main main) {
 		this.fileName = fileName;
 		this.main = main;
@@ -91,45 +109,49 @@ public class StarterJComboBox {
 	public void Change(String filename) {
 		//if(!fileName.equals(filename)) {
 			if(!filename.equals("")) {
-				if( !Main.getDirectory(filename).equals(Main.getDirectory(fileName)) ) { // Not same folder
-	
-					Remove();
-					StoreSelectedFile storeselectedfile=new StoreSelectedFile();
-					if(!storeselectedfile.getLocked(filename)) { // is not locked
-						main.lock.setSelected(false);	
-						getCacheAndAddToComboBox(filename);
-					}
-					else { // is locked
-						setLockFromStoreSelectedFile(filename);
-					}
+				Remove();
+				StoreSelectedFile storeselectedfile = new StoreSelectedFile();
+				List<String> starterclasses = storeselectedfile.getStartupComboBox(filename);
+				RemoveNulls(starterclasses);
+				for(String starterclass2:starterclasses) {
+					Add(starterclass2);
 				}
-				else { // same folder
-					if(main.lock.isSelected()) {
-						String selected=(String)main.startupcombobox.getSelectedItem();
-						StoreSelectedFile storeselectedfile = new StoreSelectedFile();				List<String> starterclasses= storeselectedfile.getStartupComboBox(filename);
-						if(!starterclasses.contains(selected)) {
-							Remove();
-							starterclasses.add(0,selected);
+				String opened = (main.fileName != null && !main.fileName.equals("")) ? main.fileName : filename;
+				String directory = Main.getDirectory(opened);
+				List<String> recents = new Recents().get();
+				for(String recent:recents) {
+					if(recent != null && Main.getDirectory(recent).equals(directory)) {
+						String onlyfilename = main.getFileName(recent);
+						if(onlyfilename.endsWith(".java")) {
+							onlyfilename = onlyfilename.substring(0,onlyfilename.length()-".java".length());
 						}
-						AddAll(starterclasses);
-						main.startupcombobox.setSelectedItem(selected);
-						storeselectedfile.setStartupComboBox(filename,starterclasses);
-						storeselectedfile.setLocked(filename,true);
-						storeselectedfile.setStartupLockedClass(filename,selected);	
-						main.startupcombobox.setSelectedItem(selected);	
-					}
-					else {
-						StoreSelectedFile storeselectedfile = new StoreSelectedFile();
-						if(storeselectedfile.getLocked(filename)) {
-							Remove();
-							setLockFromStoreSelectedFile(filename);
-						}
-						else {
-							Remove();			
-							getCacheAndAddToComboBox(filename);
+						if(!Contains(onlyfilename)) {
+							main.startupcombobox.addItem(onlyfilename);
 						}
 					}
 				}
+				if(storeselectedfile.getLocked(filename)) {
+					String startupLockedUpClass = storeselectedfile.getStartupLockedClass(filename);
+					if(!Contains(startupLockedUpClass)) {
+						main.startupcombobox.addItem(startupLockedUpClass);
+					}
+					main.startupcombobox.setSelectedItem(startupLockedUpClass);
+					main.lock.setSelected(true);
+				}
+				else {
+					main.lock.setSelected(false);
+					String selected = main.getFileName(filename);
+					if(selected.endsWith(".java")) {
+						selected = selected.substring(0,selected.length()-".java".length());
+					}
+					if(!Contains(selected)) {
+						main.startupcombobox.addItem(selected);
+					}
+					main.startupcombobox.setSelectedItem(selected);
+				}
+				main.startupcombobox.validate();
+				main.startupcombobox.repaint();
+				storeselectedfile.setStartupComboBox(filename,getItems());
 				this.fileName = filename;	
 			}
 		// }								
