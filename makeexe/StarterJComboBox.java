@@ -16,6 +16,7 @@ public class StarterJComboBox {
 	public void BackgroundThread(String fileName) {
 		this.fileName = fileName;
 		if(!fileName.equals("")) {
+			displays.clear();
 			StoreSelectedFile storeselectedfile = new StoreSelectedFile();
 			starterclasses=storeselectedfile.getStartupComboBox(fileName);
 			for(String starterclass2:starterclasses) {			
@@ -27,6 +28,20 @@ public class StarterJComboBox {
 					}
 				}
 				displays.add(display);
+			}
+			String opened = (main.fileName != null && !main.fileName.equals("")) ? main.fileName : fileName;
+			String directory = Main.getDirectory(opened);
+			List<String> recents = new Recents().get();
+			for(String recent:recents) {
+				if(recent != null && Main.getDirectory(recent).equals(directory)) {
+					String onlyfilename = main.getFileName(recent);
+					if(onlyfilename.endsWith(".java")) {
+						onlyfilename = onlyfilename.substring(0,onlyfilename.length()-".java".length());
+					}
+					if(!displays.contains(onlyfilename)) {
+						displays.add(onlyfilename);
+					}
+				}
 			}
 			starterclass = storeselectedfile.getStarterClass(fileName);
 			if(starterclass.equals(""))
@@ -59,6 +74,8 @@ public class StarterJComboBox {
 				main.startupcombobox.setSelectedItem(starterclass);
 				main.lock.setSelected(false);
 			}
+			StoreSelectedFile storeselectedfile = new StoreSelectedFile();
+			storeselectedfile.setStartupComboBox(fileName,getItems());
 		}
 	}				
 	public StarterJComboBox(String fileName,Main main) {
