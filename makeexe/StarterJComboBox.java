@@ -77,7 +77,8 @@ public class StarterJComboBox {
 			StoreSelectedFile storeselectedfile = new StoreSelectedFile();
 			storeselectedfile.setStartupComboBox(fileName,getItems());
 		}
-	}				
+	}		
+			
 	public StarterJComboBox(String fileName,Main main) {
 		this.fileName = fileName;
 		this.main = main;
