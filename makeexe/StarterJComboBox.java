@@ -133,6 +133,7 @@ public class StarterJComboBox {
 				}
 				main.startupcombobox.validate();
 				main.startupcombobox.repaint();
+				storeselectedfile.setStartupComboBox(filename,getItems());
 				this.fileName = filename;	
 			}
 		// }								
