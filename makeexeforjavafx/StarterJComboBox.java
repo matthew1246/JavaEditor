@@ -228,6 +228,7 @@ public class StarterJComboBox {
 		}
 		return items;
 	}
+	
 	public boolean Contains(String fileName) {
 		for(int i = 0; i < main.startupcombobox.getItemCount(); i++) {
 			String item=main.startupcombobox.getItemAt(i);
