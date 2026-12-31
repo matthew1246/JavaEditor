@@ -12,10 +12,14 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [],
-    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Main.java",
+    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\StarterJComboBox.java",
     "jars": [],
     "fileNames": [
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Main.java"
+      "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\StarterJComboBox.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\StarterJComboBox.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\StarterJComboBox.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\StarterJComboBox.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\StarterJComboBox.java"
     ],
     "caretposition": 0
   },
@@ -631,12 +635,12 @@
     "isLocked": true,
     "lockedStartupClass": "GuaranteedLayout",
     "startupcombobox": [
-      "Main",
-      "MainDotJars",
       "StarterJComboBox",
       "GuaranteedLayout",
       "Preferences",
-      "StoreSelectedFile"
+      "Main",
+      "StoreSelectedFile",
+      "MainDotJars"
     ],
     "starterclass": "",
     "jars": [
@@ -644,7 +648,7 @@
       "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Muck.jar"
     ],
     "fileNames": [],
-    "caretposition": 7980
+    "caretposition": 8863
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Muck.java": {
     "isLocked": false,
@@ -1555,11 +1559,11 @@
     "caretposition": 830
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\StarterJComboBox.java": {
-    "isLocked": false,
-    "lockedStartupClass": "",
+    "isLocked": true,
+    "lockedStartupClass": "Main",
     "startupcombobox": [
-      "Main",
-      "StarterJComboBox"
+      "StarterJComboBox",
+      "Main"
     ],
     "starterclass": "",
     "jars": [
@@ -1569,7 +1573,7 @@
       "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\okhttp-3.0.0-RC1.jar"
     ],
     "fileNames": [],
-    "caretposition": 7842
+    "caretposition": 267960
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\AllClassesInFile.java": {
     "isLocked": false,
@@ -5366,5 +5370,68 @@
     "jars": [],
     "fileNames": [],
     "caretposition": 1052
+  },
+  "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix_WindowsLinux_Withai\\StarterJComboBox.java": {
+    "isLocked": false,
+    "lockedStartupClass": "",
+    "startupcombobox": [
+      "StarterJComboBox",
+      "Git",
+      "ChangeCommit",
+      "MatthewLayout",
+      "Main",
+      "StoreSelectedFile",
+      "MigrationTabs",
+      "ExtractLinksDotHTML"
+    ],
+    "starterclass": "",
+    "jars": [],
+    "fileNames": [],
+    "caretposition": 8863
+  },
+  "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixlinux\\StarterJComboBox.java": {
+    "isLocked": false,
+    "lockedStartupClass": "",
+    "startupcombobox": [
+      "StarterJComboBox",
+      "Git",
+      "FileName",
+      "Main",
+      "MigrationTabs",
+      "ExtractLinksDotHTML"
+    ],
+    "starterclass": "",
+    "jars": [],
+    "fileNames": [],
+    "caretposition": 8863
+  },
+  "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfixwithai\\StarterJComboBox.java": {
+    "isLocked": false,
+    "lockedStartupClass": "",
+    "startupcombobox": [
+      "Control_F",
+      "PowershellNoPackage",
+      "PowershellMoreThanOnePackage",
+      "Powershell",
+      "PowershellOnePackage",
+      "FileName",
+      "AI",
+      "NoFileOpen",
+      "AllVersionsJar",
+      "StoreSelectedFile",
+      "MigrationTabs",
+      "ExtractLinksDotHTML",
+      "CommandLine",
+      "StarterJComboBox",
+      "AllVersionsJarMoreThanOnePackageExcludePackages",
+      "AllVersionsJarMoreThanOnePackage",
+      "AllVersionsJarNoPackage",
+      "Main",
+      "AllVersionsJarOnePackage"
+    ],
+    "starterclass": "",
+    "jars": [],
+    "fileNames": [],
+    "caretposition": 8863
   }
 }
