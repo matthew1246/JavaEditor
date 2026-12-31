@@ -12,11 +12,13 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [],
-    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\RemoveCommits.java",
+    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\XML.java",
     "jars": [],
     "fileNames": [
       "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Git.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\RemoveCommits.java"
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\RemoveCommits.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Maven.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\XML.java"
     ],
     "caretposition": 0
   },
@@ -745,9 +747,9 @@
     "isLocked": true,
     "lockedStartupClass": "Main",
     "startupcombobox": [
+      "Maven",
       "Main",
-      "MainDotJars",
-      "Maven"
+      "MainDotJars"
     ],
     "starterclass": "Maven",
     "jars": [
@@ -756,7 +758,7 @@
       "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\gson-2.10.1.jar"
     ],
     "fileNames": [],
-    "caretposition": 593
+    "caretposition": 23135
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\DependencyManager.java": {
     "isLocked": false,
@@ -879,12 +881,12 @@
     "caretposition": 0
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\AddDependency.java": {
-    "isLocked": false,
-    "lockedStartupClass": "",
+    "isLocked": true,
+    "lockedStartupClass": "Main",
     "startupcombobox": [
+      "AddDependency",
       "Main",
-      "MainDotJars",
-      "AddDependency"
+      "MainDotJars"
     ],
     "starterclass": "AddDependency",
     "jars": [
@@ -894,7 +896,7 @@
       "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\okio-1.6.0.jar"
     ],
     "fileNames": [],
-    "caretposition": 5445
+    "caretposition": 8903
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\ThreeComboboxes.java": {
     "isLocked": false,
@@ -1158,12 +1160,12 @@
     "caretposition": 81084
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\XML.java": {
-    "isLocked": false,
-    "lockedStartupClass": "",
+    "isLocked": true,
+    "lockedStartupClass": "Main",
     "startupcombobox": [
+      "XML",
       "Main",
-      "MainDotJars",
-      "XML"
+      "MainDotJars"
     ],
     "starterclass": "",
     "jars": [],

@@ -7,19 +7,6 @@ import okhttp3.Response;
 import java.io.IOException;
 import java.awt.event.ActionListener;
 import java.awt.Component;
-import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.parsers.DocumentBuilder;
-import org.w3c.dom.Document;
-import org.w3c.dom.Element;
-import javax.xml.transform.Transformer;
-import javax.xml.transform.dom.DOMSource;
-import javax.xml.transform.stream.StreamResult;
-import javax.xml.parsers.ParserConfigurationException;
-import org.xml.sax.SAXException;
-import org.w3c.dom.NodeList;
-import org.w3c.dom.Node;
-import javax.xml.transform.TransformerFactory;
-import javax.xml.transform.OutputKeys;
 import java.io.File;
 
 import com.google.gson.JsonObject;
@@ -123,83 +110,14 @@ public class AddDependency {
 				Parse(responseJson);
 			});
 			thread.start();
-		});		
+		});	
+	
 	}
 	public void addDependency(String groupId,String artifactId,String version) throws Exception {
-		File pomFile=new File(maven.getPOMXMLs());
-		
-		DocumentBuilderFactory factory=DocumentBuilderFactory.newInstance();
-		factory.setNamespaceAware(true);
-		
-		DocumentBuilder builder = factory.newDocumentBuilder();
-		Document doc=builder.parse(pomFile);
-		doc.getDocumentElement().normalize();
-		
-		Element root=doc.getDocumentElement();
-		
-		Element dependencies = null;
-		NodeList secondlevel = root.getChildNodes();
-		for(int i = 0; i < secondlevel.getLength(); i++) {
-			Node secondnode=(Node)secondlevel.item(i);
-			if(secondnode.getNodeType() == Node.ELEMENT_NODE) {
-				if(secondnode.getLocalName().equals("dependencies")) {
-					dependencies=(Element)secondnode;
-					break;
-				}
-			}
-		}
-		if(dependencies == null) {
-			dependencies = doc.createElement("dependencies");
-			doc.getDocumentElement().appendChild(dependencies);
-		}
-		String indent = "\n    ";
-		String indent2 = "\n        ";			
-		dependencies.appendChild(doc.createTextNode(indent));
-			
-		Element dependency = doc.createElement("dependency");
-		dependencies.appendChild(dependency);
-		dependency.appendChild(doc.createTextNode(indent2));
-		
-		Element groupIdElement=doc.createElement("groupId");
-		groupIdElement.setTextContent(groupId);
-		dependency.appendChild(groupIdElement);
-		dependency.appendChild(doc.createTextNode(indent2));
-		
-		Element artifactIdElement=doc.createElement("artifactId");
-		artifactIdElement.setTextContent(artifactId);
-		dependency.appendChild(artifactIdElement);
-		dependency.appendChild(doc.createTextNode(indent2));
-		
-		Element versionElement=doc.createElement("version");
-		versionElement.setTextContent(version);
-		dependency.appendChild(versionElement);
-		dependency.appendChild(doc.createTextNode(indent));
-		
-		dependencies.appendChild(doc.createTextNode("\n  "));
-			
-		writeBack(doc, pomFile);
+		XML xml = new XML(new File(maven.getPOMXMLs()));
+		xml.addDependency(groupId, artifactId, version);
+		xml.updateFile();
 	}
-
-    private static String getChildText(Element parent, String tag) {
-        NodeList nodes = parent.getElementsByTagName(tag);
-        if (nodes.getLength() == 0) return null;
-        return nodes.item(0).getTextContent().trim();
-    }
-
-    private static void writeBack(Document doc, File file) throws Exception {
-        TransformerFactory tf = TransformerFactory.newInstance();
-        Transformer transformer = tf.newTransformer();
-        //transformer.setOutputProperty(OutputKeys.INDENT, "yes");
-        transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION,"no");
-        
-        transformer.setOutputProperty("{http://xml.apache.org/xslt}indent-amount","4");
-
-        doc.setXmlStandalone(true);
-        transformer.transform(
-                new DOMSource(doc),
-                new StreamResult(file)
-        );
-    }
 	public OkHttpClient client = new OkHttpClient();
 	public String Search(int how_many,String query) {
 		return Search(how_many,query,0);
