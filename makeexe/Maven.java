@@ -13,6 +13,8 @@ import java.io.File;
 import java.io.PrintWriter;
 import javax.swing.JOptionPane;
 import javax.xml.parsers.*;
+import java.util.ArrayList;
+import java.util.List;
 import javax.xml.transform.OutputKeys;
 import javax.xml.transform.Transformer;
 import javax.xml.transform.TransformerException;
@@ -1132,6 +1134,14 @@ mvn exec:exec@xdelta
   </build>
 </project>
 	""";	
+	private Node getDirectChild(XML xml,Node parent,String tagName) {
+		for(Node child:xml.getNodeChildren(parent)) {
+			if(tagName.equals(child.getNodeName())) {
+				return child;
+			}
+		}
+		return null;
+	}
 	public void makeFatJar() {
 		String[] options = {"App.java","Main.java"};
 		int choice=JOptionPane.showOptionDialog(null,"Do you want the starter class to be App.java or Main.java?","Confirm",JOptionPane.DEFAULT_OPTION,JOptionPane.QUESTION_MESSAGE,null,options,options[0]);
@@ -1148,7 +1158,15 @@ mvn exec:exec@xdelta
 		
 		String mainclass = groupId+"."+options[choice].substring(0,options[choice].length()-5);
 		
-		Node[] dependencies=xml.getNodes("dependency");
+		Node oldDependencies = getDirectChild(xml,xml.getRootNode(),"dependencies");
+		List<Node> dependencies = new ArrayList<Node>();
+		if(oldDependencies != null) {
+			for(Node dependency:xml.getNodeChildren(oldDependencies)) {
+				if("dependency".equals(dependency.getNodeName())) {
+					dependencies.add(dependency);
+				}
+			}
+		}
 		String repositories = "";
 		Node repositoriesNode = xml.getNode("repositories");
 		if (repositoriesNode != null) {
@@ -1173,10 +1191,19 @@ mvn exec:exec@xdelta
 		node.setTextContent(name);
 		node=xml2.getNode("mainClass");
 		node.setTextContent(mainclass);
-			node=xml2.getNode("dependencies");
-			for(Node dependency:dependencies) {
-				node.appendChild(node.getOwnerDocument().importNode(dependency,true));
+		Node targetDependencies = getDirectChild(xml2,xml2.getRootNode(),"dependencies");
+		if(targetDependencies != null) {
+			while(targetDependencies.hasChildNodes()) {
+				targetDependencies.removeChild(targetDependencies.getFirstChild());
 			}
+			for(Node dependency:dependencies) {
+				targetDependencies.appendChild(targetDependencies.getOwnerDocument().createTextNode("\n    "));
+				targetDependencies.appendChild(targetDependencies.getOwnerDocument().importNode(dependency,true));
+			}
+			if(!dependencies.isEmpty()) {
+				targetDependencies.appendChild(targetDependencies.getOwnerDocument().createTextNode("\n  "));
+			}
+		}
 		xml2.updateFile(xmlFile);
 		
 		/* String fileString = 
