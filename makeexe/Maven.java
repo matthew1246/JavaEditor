@@ -1173,10 +1173,10 @@ mvn exec:exec@xdelta
 		node.setTextContent(name);
 		node=xml2.getNode("mainClass");
 		node.setTextContent(mainclass);
-		node=xml2.getNode("dependencies");
-		for(Node dependency:dependencies) {
-			node.appendChild(xml2.getDocument().importNode(dependency,true));
-		}
+			node=xml2.getNode("dependencies");
+			for(Node dependency:dependencies) {
+				node.appendChild(node.getOwnerDocument().importNode(dependency,true));
+			}
 		xml2.updateFile(xmlFile);
 		
 		/* String fileString = 
