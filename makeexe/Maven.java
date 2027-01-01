@@ -13,7 +13,14 @@ import java.io.File;
 import java.io.PrintWriter;
 import javax.swing.JOptionPane;
 import javax.xml.parsers.*;
+import javax.xml.transform.OutputKeys;
+import javax.xml.transform.Transformer;
+import javax.xml.transform.TransformerException;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
 import org.w3c.dom.*;
+import java.io.StringWriter;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Path;
 import java.nio.file.Files;
@@ -1142,9 +1149,20 @@ mvn exec:exec@xdelta
 		String mainclass = groupId+"."+options[choice].substring(0,options[choice].length()-5);
 		
 		Node[] dependencies=xml.getNodes("dependency");
-		
-		
-		XML xml2 = new XML(fileString);
+		String repositories = "";
+		Node repositoriesNode = xml.getNode("repositories");
+		if (repositoriesNode != null) {
+			try {
+				StringWriter writer = new StringWriter();
+				Transformer transformer = TransformerFactory.newInstance().newTransformer();
+				transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION,"yes");
+				transformer.transform(new DOMSource(repositoriesNode),new StreamResult(writer));
+				repositories = writer.toString();
+			} catch (TransformerException ex) {
+				ex.printStackTrace();
+			}
+		}
+		XML xml2 = new XML(fileString.replace("<build>",repositories+"\n  <build>"));
 		node=xml2.getNode("groupId");
 		node.setTextContent(groupId);
 		node=xml2.getNode("artifactId");
@@ -1157,7 +1175,7 @@ mvn exec:exec@xdelta
 		node.setTextContent(mainclass);
 		node=xml2.getNode("dependencies");
 		for(Node dependency:dependencies) {
-			node.appendChild(dependency);
+			node.appendChild(xml2.getDocument().importNode(dependency,true));
 		}
 		xml2.updateFile(xmlFile);
 		

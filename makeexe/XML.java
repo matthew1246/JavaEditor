@@ -135,4 +135,60 @@ public class XML {
         		xmlFile = new File(xmlfile);
         		updateFile();
         	}
-}
+
+	public void addDependency(String groupId, String artifactId, String version) {
+		Element root = doc.getDocumentElement();
+		String ns = root.getNamespaceURI();
+		Element dependencies = null;
+		NodeList children = root.getChildNodes();
+		for (int i = 0; i < children.getLength(); i++) {
+			Node n = children.item(i);
+			if (n.getNodeType() == Node.ELEMENT_NODE && "dependencies".equals(n.getLocalName())) {
+				dependencies = (Element) n;
+				break;
+			}
+		}
+		if (dependencies == null) {
+			dependencies = createElement(ns, "dependencies");
+			root.appendChild(dependencies);
+		}
+		Node last = dependencies.getLastChild();
+		if (last != null && last.getNodeType() == Node.TEXT_NODE) {
+			String tail = last.getTextContent();
+			if (tail != null && tail.trim().isEmpty()) {
+				dependencies.removeChild(last);
+			}
+		}
+		String indent = "\n    ";
+		String indent2 = "\n        ";
+		dependencies.appendChild(doc.createTextNode(indent));
+
+		Element dependency = createElement(ns, "dependency");
+		dependencies.appendChild(dependency);
+		dependency.appendChild(doc.createTextNode(indent2));
+
+		Element groupIdElement = createElement(ns, "groupId");
+		groupIdElement.setTextContent(groupId);
+		dependency.appendChild(groupIdElement);
+		dependency.appendChild(doc.createTextNode(indent2));
+
+		Element artifactIdElement = createElement(ns, "artifactId");
+		artifactIdElement.setTextContent(artifactId);
+		dependency.appendChild(artifactIdElement);
+		dependency.appendChild(doc.createTextNode(indent2));
+
+		Element versionElement = createElement(ns, "version");
+		versionElement.setTextContent(version);
+		dependency.appendChild(versionElement);
+		dependency.appendChild(doc.createTextNode(indent));
+
+		dependencies.appendChild(doc.createTextNode("\n  "));
+	}
+
+	private Element createElement(String ns, String name) {
+		if (ns != null && !ns.isEmpty()) {
+			return doc.createElementNS(ns, name);
+		}
+		return doc.createElement(name);
+	}
+}
