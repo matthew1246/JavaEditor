@@ -752,7 +752,7 @@ mvn exec:exec@xdelta
 					String content = Files.readString(entry);
 				
 					// Remove existing package if present
-					//content = content.replaceFirst("(?s)^\\s*package\\s+[^;]+;\\s*", "");
+					content = content.replaceFirst("(?s)^\\s*package\\s+[^;]+;\\s*", "");
 				
 					// Prepend correct package
 					content = packageLine + "\n\n" + content;
