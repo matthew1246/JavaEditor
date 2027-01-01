@@ -47,6 +47,7 @@ public class Maven {
 			this.fileName = fileName;
 			if(pomxmlExists()) {
 				showMavenAlreadyInitialised();
+				
 			}
 			else {
 				showNotInitialised();
@@ -843,6 +844,7 @@ mvn exec:exec@xdelta
 		updatePOMMakeEXE.setEnabled(false);
 		makeEXE.setEnabled(false);
 		runanycommand.setEnabled(false);
+		makeOneFatJar.setEnabled(false);
 	}
 	public void showNotInitialised() {
 		initialise.setEnabled(true);
@@ -862,6 +864,7 @@ mvn exec:exec@xdelta
 		updatePOMMakeEXE.setEnabled(false);
 		makeEXE.setEnabled(false);
 		runanycommand.setEnabled(false);
+		makeOneFatJar.setEnabled(false);
 	}
 	public void showMavenAlreadyInitialised() {
 		initialise.setEnabled(false);
@@ -881,6 +884,7 @@ mvn exec:exec@xdelta
 		updatePOMMakeEXE.setEnabled(true);
 		makeEXE.setEnabled(true);
 		runanycommand.setEnabled(true);
+		makeOneFatJar.setEnabled(true);
 	}
 	public void Generatepomxml() {
 		String filestring = """

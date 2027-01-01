@@ -12,10 +12,11 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [],
-    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\Maven.java",
+    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\makeexeforjavafx\\Maven.java",
     "jars": [],
     "fileNames": [
-      "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\Maven.java"
+      "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\Maven.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\makeexeforjavafx\\Maven.java"
     ],
     "caretposition": 0
   },
@@ -2132,9 +2133,9 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
-      "Main",
+      "Maven",
       "Git",
-      "Maven"
+      "Main"
     ],
     "starterclass": "",
     "jars": [
@@ -2144,7 +2145,7 @@
       "C:\\Users\\Owner\\Documents\\javaeditor\\withjavafx\\gson-2.10.1.jar"
     ],
     "fileNames": [],
-    "caretposition": 8492
+    "caretposition": 45115
   },
   "C:\\javaeditor\\minorbugsfix\\Main.java": {
     "isLocked": false,
