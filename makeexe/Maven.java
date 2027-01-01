@@ -89,6 +89,7 @@ public class Maven {
 			return false;
 		}
 	}
+	public JButton makeOneFatJar;
 	public JFrame frame;
 	public JButton initialise;
 	public JButton pomxml;
@@ -141,6 +142,9 @@ public class Maven {
 
 		makeJarButton=new JButton("update pom.xml with fat jar settings");
 		panel.add(makeJarButton);
+		
+		makeOneFatJar=new JButton("make one fat jar");
+		panel.add(makeOneFatJar);
 		
 		makeJarsForAllVersionsOfJava = new JButton("Make fat Jars for all versions of java");
 		panel.add(makeJarsForAllVersionsOfJava);
@@ -236,6 +240,27 @@ public class Maven {
 	}												
 				
 	public void setListeners() {
+		makeOneFatJar.addActionListener(ev -> {
+			String pomxml = getPOMXMLs();
+			if(pomxml.equals("")) {
+				JOptionPane.showMessageDialog(null,"Could not find pom.xml");
+				return;
+			}
+			makeFatJar();
+			updatecode();
+			File javahome=new File(System.getProperty("java.home"));
+			File base=new File(javahome.getParent());
+			File app = new File(base,"app");
+			File extrafiles = new File(app,"extra-files");
+			File mavenfolder = new File(extrafiles,"maven");
+			String maven = mavenfolder.getAbsolutePath();
+			String cmd =
+"set \"JAVA_HOME=" + System.getProperty("java.home") + "\" && " +
+"set \"PATH="+System.getProperty("java.home")+"\\bin;" + maven + "\\bin;%PATH%\" && " +
+"mvn.cmd clean package";
+			CommandLine commandline = new CommandLine();
+			commandline.runWithMSDOS(cmd,Main.getDirectory(pomxml));
+		});
 		runanycommand.addActionListener(ev -> {
 			File javahome=new File(System.getProperty("java.home"));
 			File base=new File(javahome.getParent());
@@ -688,7 +713,7 @@ mvn exec:exec@xdelta
 			}
 			showNotInitialised();
 		});
-		updatecode.addActionListener(ev -> {
+		updatecode.addActionListener(ev -> {		
 			updatecode();
 		});
 		code.addActionListener((ev) -> {
@@ -1259,4 +1284,4 @@ Parse(responseJson);
 		
 		return totalnumber;
 	}
-}
+}
