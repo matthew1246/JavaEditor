@@ -14,7 +14,6 @@ public class GetClassName {
 	}
 	
 	public String getClassName() {
-		Pattern pattern = Pattern.compile("(\b(public)\b)?\s+class\s+[a-bA-Z]+");
 		String wholetext;	
 		if(textarea != null) {
 			wholetext=textarea.getText();
@@ -25,7 +24,9 @@ public class GetClassName {
 		for(int i = 0; i < wholetext.length(); i++) {
 			if( wholetext.substring(i,i+1).equals("{") ) {
 				String classname = getClassName(i);
-				return classname;
+				if(classname != null && !classname.startsWith("Couldn't parse class name line")) {
+					return classname;
+				}
 			}
 		}
 		return "Can't find class name.";
@@ -47,7 +48,7 @@ public class GetClassName {
 	}
 	
 	public String parseClassName(String subline) {
-		Pattern pattern = Pattern.compile("class\\s+([a-zA-Z]+)");
+		Pattern pattern = Pattern.compile("\\bclass\\s+([A-Za-z_][A-Za-z0-9_]*)");
 		Matcher matcher =pattern.matcher(subline);
 		if(matcher.find()) {
 			return matcher.group(1);
@@ -69,7 +70,7 @@ public class GetClassName {
 	}
 	
 	public boolean parseMainClass(String line) {
-		Pattern pattern = Pattern.compile("public\\s+class\\s+[a-zA-Z]+");
+		Pattern pattern = Pattern.compile("\\bpublic\\s+class\\s+[A-Za-z_][A-Za-z0-9_]*");
 		Matcher matcher = pattern.matcher(line);
 		return matcher.find();
 	}

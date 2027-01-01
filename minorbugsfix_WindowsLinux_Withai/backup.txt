@@ -12,11 +12,12 @@
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [],
-    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\makeexeforjavafx\\XML.java",
+    "starterclass": "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\Maven.java",
     "jars": [],
     "fileNames": [
-      "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\XML.java",
-      "C:\\Users\\Owner\\Documents\\javaeditor\\makeexeforjavafx\\XML.java"
+      "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\Maven.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\makeexeforjavafx\\XML.java",
+      "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\Maven.java"
     ],
     "caretposition": 0
   },
@@ -746,8 +747,8 @@
     "isLocked": true,
     "lockedStartupClass": "Main",
     "startupcombobox": [
-      "Main",
       "Maven",
+      "Main",
       "MainDotJars"
     ],
     "starterclass": "Maven",
@@ -1485,6 +1486,7 @@
     "startupcombobox": [
       "Maven",
       "StarterJComboBox",
+      "XML",
       "Main"
     ],
     "starterclass": "",
@@ -1495,16 +1497,16 @@
       "C:\\Users\\Owner\\Documents\\javaeditor\\minorbugsfix\\okhttp-3.0.0-RC1.jar"
     ],
     "fileNames": [],
-    "caretposition": 29201
+    "caretposition": 6408
   },
   "C:\\Users\\Owner\\Documents\\javaeditor\\makeexe\\XML.java": {
     "isLocked": false,
     "lockedStartupClass": "",
     "startupcombobox": [
-      "XML",
       "Main",
       "Maven",
-      "StarterJComboBox"
+      "StarterJComboBox",
+      "XML"
     ],
     "starterclass": "",
     "jars": [
