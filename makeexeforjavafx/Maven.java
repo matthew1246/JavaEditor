@@ -13,7 +13,16 @@ import java.io.File;
 import java.io.PrintWriter;
 import javax.swing.JOptionPane;
 import javax.xml.parsers.*;
+import java.util.ArrayList;
+import java.util.List;
+import javax.xml.transform.OutputKeys;
+import javax.xml.transform.Transformer;
+import javax.xml.transform.TransformerException;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
 import org.w3c.dom.*;
+import java.io.StringWriter;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Path;
 import java.nio.file.Files;
@@ -89,6 +98,7 @@ public class Maven {
 			return false;
 		}
 	}
+	public JButton makeOneFatJar;
 	public JFrame frame;
 	public JButton initialise;
 	public JButton pomxml;
@@ -143,6 +153,9 @@ public class Maven {
 
 		makeJarButton=new JButton("update pom.xml with fat jar settings");
 		panel.add(makeJarButton);
+		
+		makeOneFatJar=new JButton("make one fat jar");
+		panel.add(makeOneFatJar);
 		
 		makeJarsForAllVersionsOfJava = new JButton("Make fat Jars for all versions of java");
 		panel.add(makeJarsForAllVersionsOfJava);
@@ -238,6 +251,27 @@ public class Maven {
 	}												
 				
 	public void setListeners() {
+		makeOneFatJar.addActionListener(ev -> {
+			String pomxml = getPOMXMLs();
+			if(pomxml.equals("")) {
+				JOptionPane.showMessageDialog(null,"Could not find pom.xml");
+				return;
+			}
+			makeFatJar();
+			updatecode();
+			File javahome=new File(System.getProperty("java.home"));
+			File base=new File(javahome.getParent());
+			File app = new File(base,"app");
+			File extrafiles = new File(app,"extra-files");
+			File mavenfolder = new File(extrafiles,"maven");
+			String maven = mavenfolder.getAbsolutePath();
+			String cmd =
+"set \"JAVA_HOME=" + System.getProperty("java.home") + "\" && " +
+"set \"PATH="+System.getProperty("java.home")+"\\bin;" + maven + "\\bin;%PATH%\" && " +
+"mvn.cmd clean package";
+			CommandLine commandline = new CommandLine();
+			commandline.runWithMSDOS(cmd,Main.getDirectory(pomxml));
+		});
 		runanycommand.addActionListener(ev -> {
 			File javahome=new File(System.getProperty("java.home"));
 			File base=new File(javahome.getParent());
@@ -252,6 +286,7 @@ public class Maven {
 			commandline.runWithMSDOS(cmd,Main.getDirectory(getPOMXMLs()));
 		});
 		makeEXE.addActionListener(ev -> {
+		
 			updatecode();
 			File javahome=new File(System.getProperty("java.home"));
 			File base=new File(javahome.getParent());
@@ -490,8 +525,8 @@ mvn exec:exec@xdelta
             	    <mkdir dir="${project.basedir}/previous-build"/>
 
             	    <copy
-                	file="${project.build.directory}/dist/MatthewJavaEditorJavaFX-1.0.exe"
-                	tofile="${project.basedir}/previous-build/MatthewJavaEditorJavaFX-1.0.exe"
+                	file="${project.build.directory}/dist/MatthewJavaEditor-1.0.exe"
+                	tofile="${project.basedir}/previous-build/MatthewJavaEditor-1.0.exe"
                 	overwrite="true"
                 	failonerror="false"/>
         	   </target>
@@ -505,7 +540,7 @@ mvn exec:exec@xdelta
       		<configuration>
         		   <target>
             			<mkdir dir="${project.build.directory}/extra-files"/>
-            			<echo file="${project.build.directory}/extra-files/MatthewJavaEditorJavaFX.exe.manifest"><![CDATA[<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+            			<echo file="${project.build.directory}/extra-files/MatthewJavaEditor.exe.manifest"><![CDATA[<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
     <security>
@@ -550,7 +585,7 @@ mvn exec:exec@xdelta
     <artifactId>jpackage-maven-plugin</artifactId>
     <version>1.6.0</version>
     <configuration>
-        <name>MatthewJavaEditorJavaFX</name>
+        <name>MatthewJavaEditor</name>
         <appVersion>1.0</appVersion>
         <input>${project.build.directory}</input>
         <mainJar>${project.build.finalName}.jar</mainJar>
@@ -692,6 +727,7 @@ mvn exec:exec@xdelta
 			showNotInitialised();
 		});
 		updatecode.addActionListener(ev -> {
+		
 			updatecode();
 		});
 		code.addActionListener((ev) -> {
@@ -755,7 +791,7 @@ mvn exec:exec@xdelta
 					String content = Files.readString(entry);
 				
 					// Remove existing package if present
-					//content = content.replaceFirst("(?s)^\\s*package\\s+[^;]+;\\s*", "");
+					content = content.replaceFirst("(?s)^\\s*package\\s+[^;]+;\\s*", "");
 				
 					// Prepend correct package
 					content = packageLine + "\n\n" + content;
@@ -1103,6 +1139,14 @@ mvn exec:exec@xdelta
   </build>
 </project>
 	""";	
+	private Node getDirectChild(XML xml,Node parent,String tagName) {
+		for(Node child:xml.getNodeChildren(parent)) {
+			if(tagName.equals(child.getNodeName())) {
+				return child;
+			}
+		}
+		return null;
+	}
 	public void makeFatJar() {
 		String[] options = {"App.java","Main.java"};
 		int choice=JOptionPane.showOptionDialog(null,"Do you want the starter class to be App.java or Main.java?","Confirm",JOptionPane.DEFAULT_OPTION,JOptionPane.QUESTION_MESSAGE,null,options,options[0]);
@@ -1119,7 +1163,29 @@ mvn exec:exec@xdelta
 		
 		String mainclass = groupId+"."+options[choice].substring(0,options[choice].length()-5);
 		
-		XML xml2 = new XML(fileString);
+		Node oldDependencies = getDirectChild(xml,xml.getRootNode(),"dependencies");
+		List<Node> dependencies = new ArrayList<Node>();
+		if(oldDependencies != null) {
+			for(Node dependency:xml.getNodeChildren(oldDependencies)) {
+				if("dependency".equals(dependency.getNodeName())) {
+					dependencies.add(dependency);
+				}
+			}
+		}
+		String repositories = "";
+		Node repositoriesNode = xml.getNode("repositories");
+		if (repositoriesNode != null) {
+			try {
+				StringWriter writer = new StringWriter();
+				Transformer transformer = TransformerFactory.newInstance().newTransformer();
+				transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION,"yes");
+				transformer.transform(new DOMSource(repositoriesNode),new StreamResult(writer));
+				repositories = writer.toString();
+			} catch (TransformerException ex) {
+				ex.printStackTrace();
+			}
+		}
+		XML xml2 = new XML(fileString.replace("<build>",repositories+"\n  <build>"));
 		node=xml2.getNode("groupId");
 		node.setTextContent(groupId);
 		node=xml2.getNode("artifactId");
@@ -1130,6 +1196,19 @@ mvn exec:exec@xdelta
 		node.setTextContent(name);
 		node=xml2.getNode("mainClass");
 		node.setTextContent(mainclass);
+		Node targetDependencies = getDirectChild(xml2,xml2.getRootNode(),"dependencies");
+		if(targetDependencies != null) {
+			while(targetDependencies.hasChildNodes()) {
+				targetDependencies.removeChild(targetDependencies.getFirstChild());
+			}
+			for(Node dependency:dependencies) {
+				targetDependencies.appendChild(targetDependencies.getOwnerDocument().createTextNode("\n    "));
+				targetDependencies.appendChild(targetDependencies.getOwnerDocument().importNode(dependency,true));
+			}
+			if(!dependencies.isEmpty()) {
+				targetDependencies.appendChild(targetDependencies.getOwnerDocument().createTextNode("\n  "));
+			}
+		}
 		xml2.updateFile(xmlFile);
 		
 		/* String fileString = 
