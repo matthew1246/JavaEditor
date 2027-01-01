@@ -1141,6 +1141,9 @@ mvn exec:exec@xdelta
 		
 		String mainclass = groupId+"."+options[choice].substring(0,options[choice].length()-5);
 		
+		Node[] dependencies=xml.getNodes("dependency");
+		
+		
 		XML xml2 = new XML(fileString);
 		node=xml2.getNode("groupId");
 		node.setTextContent(groupId);
@@ -1152,6 +1155,10 @@ mvn exec:exec@xdelta
 		node.setTextContent(name);
 		node=xml2.getNode("mainClass");
 		node.setTextContent(mainclass);
+		node=xml2.getNode("dependencies");
+		for(Node dependency:dependencies) {
+			node.appendChild(dependency);
+		}
 		xml2.updateFile(xmlFile);
 		
 		/* String fileString = 
