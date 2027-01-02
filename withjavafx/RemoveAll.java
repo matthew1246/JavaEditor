@@ -43,6 +43,7 @@ public class RemoveAll {
 		final int LINE_COMMENT = 2;
 		final int STRING = 3;
 		final int CHAR_LITERAL = 4;
+		final int TEXT_BLOCK = 5;
 
 		StringBuilder result = new StringBuilder(text.length());
 		int i = 0;
@@ -51,6 +52,7 @@ public class RemoveAll {
 		while (i < len) {
 			char c = text.charAt(i);
 			char next = (i + 1 < len) ? text.charAt(i + 1) : 0;
+			char next2 = (i + 2 < len) ? text.charAt(i + 2) : 0;
 
 			switch (state) {
 				case NORMAL:
@@ -64,6 +66,12 @@ public class RemoveAll {
 						result.append(c);
 						result.append(next);
 						i += 2;
+					} else if (c == '"' && next == '"' && next2 == '"') {
+						state = TEXT_BLOCK;
+						result.append(c);
+						result.append(next);
+						result.append(next2);
+						i += 3;
 					} else if (c == '"') {
 						state = STRING;
 						result.append(c);
@@ -134,6 +142,26 @@ public class RemoveAll {
 						state = NORMAL;
 						result.append(c);
 						i++;
+					} else if (c == '{' || c == '}') {
+						result.append(' ');
+						i++;
+					} else {
+						result.append(c);
+						i++;
+					}
+					break;
+
+				case TEXT_BLOCK:
+					if (c == '"' && next == '"' && next2 == '"') {
+						state = NORMAL;
+						result.append(c);
+						result.append(next);
+						result.append(next2);
+						i += 3;
+					} else if (c == '\\' && next != 0) {
+						result.append(c);
+						result.append(next);
+						i += 2;
 					} else if (c == '{' || c == '}') {
 						result.append(' ');
 						i++;
