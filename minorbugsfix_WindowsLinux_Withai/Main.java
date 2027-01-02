@@ -1889,7 +1889,7 @@ StoreSelectedFile storeselectedfile = new StoreSelectedFile();
 		                    		SwingUtilities.invokeLater(() -> {
 	                       			if(targetArea instanceof JTextArea) {
 	                       				//((JTextArea)targetArea).append(String.valueOf(event.getKeyChar()));
-	                   	                       				((JTextArea)targetArea).dispatchEvent(event);
+	                   	                   	                   	                       				((JTextArea)targetArea).dispatchEvent(event);
 	                       			}
 	                       			else if(targetArea instanceof JTextField) {
 	                       				//KeyEvent keyevent2 = new KeyEvent(main.textarea,KeyEvent.KEY_PRESSED,System.currentTimeMillis(),0,event.getKeyCode(),'.');
